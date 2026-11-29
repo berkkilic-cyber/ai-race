@@ -15,7 +15,6 @@
     "scheme": "airace",
     "userInterfaceStyle": "dark",
     "ios": {
-      "icon": "./assets/expo.icon",
       "bundleIdentifier": "com.bullgrinder.airace",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
