@@ -1,1 +1,27 @@
-{}
+{
+  "ui.analytics.title": "Analytics",
+  "ui.analytics.hide": "Ausblenden",
+  "ui.analytics.show": "Zeigen",
+  "ui.analytics.copy": "Log kopieren",
+  "ui.analytics.share": "Log teilen",
+  "ui.analytics.copied": "Kopiert",
+  "ui.analytics.copyFailed": "Kopieren fehlgeschlagen",
+  "ui.analytics.loading": "Installationsdaten laden…",
+  "ui.analytics.install": "Installation {id} · Tag D{day}",
+  "ui.analytics.sessions": "Sitzungen heute {today} · gesamt {total} · pro aktivem Tag {perDay}",
+  "ui.analytics.length": "Sitzung jetzt {now} · Schnitt {avg}",
+  "ui.analytics.returned": "zurück D1 {d1} · D7 {d7} · D30 {d30}",
+  "ui.analytics.yes": "ja",
+  "ui.analytics.no": "nein",
+  "ui.analytics.ahead": "-",
+  "ui.analytics.stored": "gespeichert: {count} Events · {writes} Schreibvorgänge · {errors} Fehler",
+  "ui.analytics.funnel": "Erste Partie",
+  "ui.analytics.funnel.app_open": "App geöffnet",
+  "ui.analytics.funnel.tutorial_start": "Tutorial Schritt 1",
+  "ui.analytics.funnel.tutorial_complete": "Tutorial fertig",
+  "ui.analytics.funnel.run_start": "Partie gestartet",
+  "ui.analytics.funnel.run_end": "Partie beendet",
+  "ui.analytics.notYet": "noch nicht",
+  "ui.analytics.last": "Letzte Events: {count}",
+  "ui.analytics.none": "Noch keine Events"
+}

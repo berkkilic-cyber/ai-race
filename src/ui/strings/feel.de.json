@@ -1,1 +1,8 @@
-{}
+{
+  "ui.feel.sound": "Soundeffekte",
+  "ui.feel.soundHint": "Folgt dem Lautlos-Schalter",
+  "ui.feel.music": "Musik",
+  "ui.feel.musicHint": "Ein Track fürs Rennen, einer für die Garage",
+  "ui.feel.haptics": "Vibration",
+  "ui.feel.hapticsHint": "Tippen und Brummen auf unterstützten Handys"
+}
