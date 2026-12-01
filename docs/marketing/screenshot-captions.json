@@ -1,0 +1,93 @@
+{
+  "note": "Captions for the store screenshots, keyed by scene then language. headline: 2 to 5 words, one line; text between *asterisks* is drawn in the accent green. sub: one optional smaller line. Apple reads these words for search: keep genre words (idle, tycoon, clicker, AI lab, strategy, simulator, offline) spread across the set, in each language's own store words (docs/GLOSSARY.<code>.md, docs/marketing/store-locales.json). Never: 'best', '#1', 'free', rankings, real companies, products or people, or features the game lacks (no multiplayer, no account, no real AI). A language is used when src/ui/locale/registry.ts marks it ready. Scene order and capture live in scripts/marketing/shots.js. feature: the Google Play feature graphic's tagline.",
+  "scenes": {
+    "garage-town": {
+      "en": { "headline": "Idle *AI lab* tycoon", "sub": "Grow a garage startup into a company town" },
+      "tr": { "headline": "Idle *AI lab* patronu", "sub": "Garajdaki girişimini Şirket Kasabası'na büyüt" },
+      "es": { "headline": "Magnate idle de la *IA*", "sub": "Tu lab de IA, del garaje a la Ciudad Empresa" },
+      "de": { "headline": "Idle *KI-Lab* Tycoon", "sub": "Vom Garagen-Startup zur eigenen Firmenstadt" },
+      "pt": { "headline": "Magnata idle da *IA*", "sub": "Seu lab de IA, da garagem à Cidade-Empresa" },
+      "fr": { "headline": "Tycoon idle de *labo d'IA*", "sub": "D'un garage à ta propre Ville-usine" }
+    },
+    "map": {
+      "en": { "headline": "Race rivals to *AGI*", "sub": "A strategy run across a living world map" },
+      "tr": { "headline": "Rakiplerle *AGI*'ya yarış", "sub": "Canlı bir dünya haritasında strateji oyunu" },
+      "es": { "headline": "Carrera hacia la *AGI*", "sub": "Estrategia sobre un mapa del mundo vivo" },
+      "de": { "headline": "Wettrennen zur *AGI*", "sub": "Strategie auf einer lebendigen Weltkarte" },
+      "pt": { "headline": "Corrida rumo à *AGI*", "sub": "Estratégia num mapa-múndi vivo" },
+      "fr": { "headline": "La course à l'*AGI*", "sub": "De la stratégie sur une carte du monde vivante" }
+    },
+    "event": {
+      "en": { "headline": "A satirical *startup simulator*", "sub": "Event cards: every choice makes the news" },
+      "tr": { "headline": "Hicivli *girişim simülasyonu*", "sub": "Olay kartları: her kararın manşete çıkar" },
+      "es": { "headline": "Un *simulador de startup* satírico", "sub": "Cartas de evento: cada decisión es noticia" },
+      "de": { "headline": "Satirischer *Startup-Simulator*", "sub": "Ereigniskarten: jede Entscheidung macht Schlagzeilen" },
+      "pt": { "headline": "Um *simulador de startup* satírico", "sub": "Cartas de evento: cada escolha vira notícia" },
+      "fr": { "headline": "Une *simulation de start-up* satirique", "sub": "Cartes d'événement : chaque choix fait la une" }
+    },
+    "trees": {
+      "en": { "headline": "Plan your *strategy*", "sub": "Three upgrade trees: Capability, Reach, Shadow" },
+      "tr": { "headline": "*Stratejini* kur", "sub": "Üç geliştirme ağacı: Yetenek, Erişim, Gölge" },
+      "es": { "headline": "Planea tu *estrategia*", "sub": "Tres árboles de mejoras: Capacidad, Alcance, Sombra" },
+      "de": { "headline": "Plane deine *Strategie*", "sub": "Drei Upgrade-Bäume: Technik, Reichweite, Schatten" },
+      "pt": { "headline": "Planeje sua *estratégia*", "sub": "Três árvores de melhorias: Poder, Alcance, Sombra" },
+      "fr": { "headline": "Planifie ta *stratégie*", "sub": "Trois arbres d'améliorations : Puissance, Portée, Ombre" }
+    },
+    "office": {
+      "en": { "headline": "Tap, train, *ship models*", "sub": "An idle clicker that keeps earning offline" },
+      "tr": { "headline": "Dokun, eğit, *model yayınla*", "sub": "Çevrimdışıyken de kazandıran idle clicker" },
+      "es": { "headline": "Toca, entrena, *lanza modelos*", "sub": "Un idle clicker que gana incluso offline" },
+      "de": { "headline": "Tippen, trainieren, *shippen*", "sub": "Ein Idle Clicker, der auch offline verdient" },
+      "pt": { "headline": "Toque, treine, *lance modelos*", "sub": "Um clicker idle que rende até offline" },
+      "fr": { "headline": "Tape, entraîne, *mets en prod*", "sub": "Un clicker idle qui rapporte même hors ligne" }
+    },
+    "shipday": {
+      "en": { "headline": "*Ship it.* Then spin it.", "sub": "Pick how each model launches: hype it, play safe or open it" },
+      "tr": { "headline": "*Yayınla*, sonra parlat", "sub": "Her modelin çıkışını sen seç: hype, temkin ya da açık ağırlık" },
+      "es": { "headline": "*Lánzalo* y véndelo", "sub": "Elige cómo sale cada modelo: con hype, seguro o abierto" },
+      "de": { "headline": "*Raus damit!* Dann hypen", "sub": "Wähle, wie jedes Modell startet: laut, sicher oder offen" },
+      "pt": { "headline": "*Lança!* Depois, o hype", "sub": "Escolha como cada modelo sai: com hype, seguro ou aberto" },
+      "fr": { "headline": "*En prod !* Puis la hype", "sub": "Choisis comment sort chaque modèle : hype, prudence ou poids ouverts" }
+    },
+    "daily": {
+      "en": { "headline": "A new *daily challenge*", "sub": "Same run for everyone, one scored try" },
+      "tr": { "headline": "Her gün yeni *meydan okuma*", "sub": "Herkese aynı oyun, tek puanlı deneme" },
+      "es": { "headline": "Un *reto diario* nuevo", "sub": "La misma partida para todos, un intento con puntos" },
+      "de": { "headline": "Jeden Tag eine *Challenge*", "sub": "Gleiche Partie für alle, ein gewerteter Versuch" },
+      "pt": { "headline": "Um novo *desafio diário*", "sub": "A mesma partida para todos, uma tentativa valendo" },
+      "fr": { "headline": "Un nouveau *défi du jour*", "sub": "La même partie pour tous, un seul essai noté" }
+    },
+    "end": {
+      "en": { "headline": "Win the world. *Politely.*", "sub": "Fourteen endings, from boring utopia to robot revolt" },
+      "tr": { "headline": "Dünyayı kap. *Kibarca.*", "sub": "Sıkıcı ütopyadan robot isyanına on dört son" },
+      "es": { "headline": "Gana el mundo. *Con modales.*", "sub": "Catorce finales, de la utopía aburrida a la revuelta robot" },
+      "de": { "headline": "Erobere die Welt. *Höflich.*", "sub": "Vierzehn Enden, von der Langweil-Utopie bis zum Roboteraufstand" },
+      "pt": { "headline": "Conquiste o mundo. *Educadamente.*", "sub": "Catorze finais, da utopia chata à revolta dos robôs" },
+      "fr": { "headline": "Conquiers le monde. *Poliment.*", "sub": "Quatorze fins, de l'utopie ennuyeuse à la révolte des robots" }
+    },
+    "founder": {
+      "en": { "headline": "Choose your *founder*", "sub": "Three founders, four difficulty levels, two run lengths" },
+      "tr": { "headline": "*Kurucunu* seç", "sub": "Üç kurucu, dört zorluk, iki oyun uzunluğu" },
+      "es": { "headline": "Elige a tu *fundador*", "sub": "Tres fundadores, cuatro dificultades, dos duraciones" },
+      "de": { "headline": "Wähle deinen *Gründer*", "sub": "Drei Gründer, vier Schwierigkeitsgrade, zwei Partielängen" },
+      "pt": { "headline": "Escolha seu *fundador*", "sub": "Três fundadores, quatro dificuldades, duas durações" },
+      "fr": { "headline": "Choisis ton *fondateur*", "sub": "Trois fondateurs, quatre difficultés, deux durées de partie" }
+    },
+    "garage": {
+      "en": { "headline": "Play *offline*, anytime", "sub": "No account, no wifi: it starts in a garage" },
+      "tr": { "headline": "İstediğin an *çevrimdışı* oyna", "sub": "Hesap yok, internet şart değil: her şey bir garajda başlar" },
+      "es": { "headline": "Juega *offline*, cuando quieras", "sub": "Sin cuenta, sin wifi: todo empieza en un garaje" },
+      "de": { "headline": "*Offline* spielen, jederzeit", "sub": "Kein Konto, kein WLAN: alles beginnt in einer Garage" },
+      "pt": { "headline": "Jogue *offline*, quando quiser", "sub": "Sem conta, sem wi-fi: tudo começa numa garagem" },
+      "fr": { "headline": "Joue *hors ligne*, partout", "sub": "Sans compte, sans wifi : tout commence dans un garage" }
+    }
+  },
+  "feature": {
+    "en": { "tagline": "Idle AI lab tycoon and strategy race" },
+    "tr": { "tagline": "Idle AI lab patronu ve strateji yarışı" },
+    "es": { "tagline": "Magnate idle de IA y carrera de estrategia" },
+    "de": { "tagline": "Idle KI-Lab Tycoon und Strategie-Rennen" },
+    "pt": { "tagline": "Magnata idle de IA e corrida de estratégia" },
+    "fr": { "tagline": "Tycoon idle d'IA et course de stratégie" }
+  }
+}

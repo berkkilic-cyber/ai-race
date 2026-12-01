@@ -239,4 +239,4 @@ Full description: reuse the App Store description, and make sure these phrases e
 
 ## Screenshot captions
 
-Apple reads the words on screenshots for search, so the captions carry keywords too: "Idle AI lab tycoon", "Race rival labs to AGI", "Tap, train, ship models", "Daily challenge", "Play offline".
+Apple reads the words on screenshots for search (since June 2025), so the captions carry genre keywords too. They live in one file, [screenshot-captions.json](screenshot-captions.json), keyed by scene then language (en, tr, es, de, pt, fr), and `npm run marketing:shots` draws them onto the ten store screenshots in every ready language (README.md, "Store screenshots"). English, in store order: "Idle AI lab tycoon", "Race rivals to AGI", "A satirical startup simulator", "Plan your strategy", "Tap, train, ship models", "Ship it. Then spin it.", "A new daily challenge", "Win the world. Politely.", "Choose your founder", "Play offline, anytime". Edit the file, then `COMPOSE_ONLY=1 npm run marketing:shots`.
