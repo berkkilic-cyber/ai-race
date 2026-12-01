@@ -11,14 +11,15 @@ import { getCurrentLocale, localeInfo, type Locale } from './current';
  * in JS, before it reaches a Text. The mapping is done by hand rather than with
  * `toLocaleUpperCase('tr')` so it is the same on every JS engine.
  *
- * Each locale's rule is its registry `casing` (./registry.ts): only Turkish is special; every
- * other language (German ß -> SS included) uses the default JS mapping, but still goes
- * through these helpers so a new rule needs no change elsewhere.
+ * Each locale's rule is its registry `casing` (./registry.ts): Turkish has its own mapping;
+ * German keeps the capital on a noun used mid-sentence (`lower`, `lowerFirst`); every other
+ * language uses the default JS mapping. Everything goes through these helpers so a new rule
+ * needs no change elsewhere.
  */
 
 /** True when the locale needs its own case mapping in JS (the platform's would be wrong). */
 export function hasSpecialCasing(locale: Locale = getCurrentLocale()): boolean {
-  return localeInfo(locale).casing !== 'default';
+  return localeInfo(locale).casing === 'tr';
 }
 
 export function upper(text: string, locale: Locale = getCurrentLocale()): string {
@@ -26,7 +27,17 @@ export function upper(text: string, locale: Locale = getCurrentLocale()): string
   return text.toUpperCase();
 }
 
+/**
+ * A term lower-cased for use inside a sentence ("Data centre" -> "data centre"). In a language
+ * that capitalises nouns (German) the term is returned unchanged: "Rechenzentrum" stays.
+ */
 export function lower(text: string, locale: Locale = getCurrentLocale()): string {
+  if (localeInfo(locale).casing === 'nouns') return text;
+  return lowerAll(text, locale);
+}
+
+/** Every letter lower-cased, whatever the language (a style's `textTransform: 'lowercase'`). */
+function lowerAll(text: string, locale: Locale): string {
   if (localeInfo(locale).casing === 'tr') return text.replace(/I/g, 'ı').replace(/İ/g, 'i').toLowerCase();
   return text.toLowerCase();
 }
@@ -38,7 +49,7 @@ export function upperFirst(text: string, locale: Locale = getCurrentLocale()): s
 
 /** First letter lower-cased, for a name used mid-sentence. */
 export function lowerFirst(text: string, locale: Locale = getCurrentLocale()): string {
-  return text ? lower(text.charAt(0), locale) + text.slice(1) : text;
+  return text ? lower(text.charAt(0), locale) + text.slice(1) : text; // unchanged where nouns keep their capital
 }
 
 type Transform = TextStyle['textTransform'];
@@ -49,7 +60,7 @@ export function applyTransform(text: string, transform: Transform, locale: Local
     case 'uppercase':
       return upper(text, locale);
     case 'lowercase':
-      return lower(text, locale);
+      return lowerAll(text, locale);
     case 'capitalize':
       return text.replace(/(^|\s)(\S)/g, (_m, space: string, ch: string) => space + upper(ch, locale));
     default:

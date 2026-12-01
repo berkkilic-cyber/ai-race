@@ -1,7 +1,7 @@
 /** Words for Lab Rep perks and rewards (all through the strings files). */
 import type { GarageContent, LabPerkDef } from '@/idle';
 
-import { fmtCash, fmtHours, fmtPct } from '../format';
+import { fmtCash, fmtHours, fmtNum, fmtPct } from '../format';
 import { garageContent } from '../garage/content';
 import { gt } from '../garage/text';
 import { t } from '../i18n';
@@ -52,5 +52,5 @@ export function perkSummary(perks: readonly LabPerkDef[], max = 2): string {
 
 /** Rep with one decimal, no trailing ".0": 1.6, 2. */
 export function fmtRep(rep: number): string {
-  return String(Math.round(rep * 10) / 10);
+  return fmtNum(rep, 1);
 }

@@ -59,9 +59,9 @@ describe('locale registry', () => {
     }
   });
 
-  it('casing: only Turkish is special; German and the rest use the default mapping', () => {
+  it('casing: Turkish has its own mapping, German keeps noun capitals, the rest use the default', () => {
     expect(localeInfo('tr').casing).toBe('tr');
-    expect(LOCALE_TABLE.filter((l) => l.casing !== 'default').map((l) => l.code)).toEqual(['tr']);
+    expect(LOCALE_TABLE.filter((l) => l.casing !== 'default').map((l) => [l.code, l.casing])).toEqual([['tr', 'tr'], ['de', 'nouns']]);
     expect(upper('straße', 'de')).toBe('STRASSE');
     expect(upper('élan', 'fr')).toBe('ÉLAN');
     expect(upper('istanbul', 'es')).toBe('ISTANBUL');
@@ -141,5 +141,13 @@ describe('fallback to English per key', () => {
     expect(t('x.only.en', { lab: 'Ay' })).toBe('Only Ay');
     setCurrentLocale('en');
     expect(t('x.both')).toBe('Both');
+  });
+});
+
+describe('languages that capitalise nouns', () => {
+  it('German keeps a term as written mid-sentence, and still upper-cases', () => {
+    expect(lower('Rechenzentrum', 'de')).toBe('Rechenzentrum');
+    expect(lower('Data centre', 'en')).toBe('data centre');
+    expect(upper('Straße', 'de')).toBe('STRASSE');
   });
 });

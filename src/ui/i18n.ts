@@ -4,7 +4,7 @@ import { DEFAULT_PACK_ID, getPackEntry } from './packs';
 import { readableOn } from './color';
 import { colors, isDark, shape } from './theme';
 import { lowerFirst, upperFirst } from './locale/casing';
-import { BASE_LOCALE, getCurrentLocale, type Locale } from './locale/current';
+import { BASE_LOCALE, getCurrentLocale, localeInfo, type Locale } from './locale/current';
 // UI strings, one index per locale (each spreads that locale's feature files).
 import uiEn from './strings/index.en';
 import uiTr from './strings/index.tr';
@@ -105,7 +105,12 @@ function warnMissing(key: string): void {
 }
 
 function resolveParam(name: string, value: string | number): string {
-  if (typeof value === 'number') return String(value);
+  if (typeof value === 'number') {
+    // A raw number in a sentence still follows the language's decimal mark ("×1,5" in German).
+    const text = String(value);
+    const mark = localeInfo(getCurrentLocale()).number.decimal;
+    return mark !== '.' && /^-?\d+\.\d+$/.test(text) ? text.replace('.', mark) : text;
+  }
   if (LAB_PARAMS.has(name)) return labNameById(value);
   if (REGION_PARAMS.has(name)) return regionName(value);
   if (ACHIEVEMENT_PARAMS.has(name)) {

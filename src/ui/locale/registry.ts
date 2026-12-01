@@ -31,7 +31,11 @@ export interface NumberFormat {
 }
 
 /** Case mapping: 'tr' maps i <-> İ and ı <-> I by hand; 'default' is JS toUpperCase/toLowerCase. */
-export type CasingRule = 'default' | 'tr';
+/**
+ * 'tr': Turkish dotted and dotless i. 'nouns': the language capitalises nouns (German), so a
+ * term dropped into the middle of a sentence keeps its capital. 'default': plain JS casing.
+ */
+export type CasingRule = 'default' | 'tr' | 'nouns';
 
 export interface LocaleInfo {
   /** Language code, used for file names (`<feature>.<code>.json`) and `?lang=<code>`. */
@@ -102,8 +106,8 @@ export const LOCALE_TABLE = [
     tags: ['de'],
     // Tsd / Mio / Mrd / Bio: German has no "B" (Billion = 10^12); dots dropped to stay at three letters (docs/GLOSSARY.de.md).
     number: { ...COMMA_LATIN, units: { K: 'Tsd', M: 'Mio', B: 'Mrd', T: 'Bio' }, duration: { d: 'Tg', h: 'h', m: 'min', s: 's' } },
-    casing: 'default',
-    ready: false,
+    casing: 'nouns',
+    ready: true,
   },
   { code: 'fr', nativeName: 'Français', short: 'FR', tags: ['fr'], number: { ...COMMA_LATIN, group: NBSP }, casing: 'default', ready: false },
 ] as const satisfies readonly LocaleInfo[];
