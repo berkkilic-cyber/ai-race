@@ -166,6 +166,22 @@ So the honest label today is:
 
 If EAS Update is removed from the store build, the label becomes "Data Not Collected". When ads, a vendor analytics provider or purchases ship, this label must be redone **before** that version is submitted.
 
+### Now that AdMob is in the build (1 December 2026)
+
+The label above is out of date for any build that contains the AdMob SDK. Google publishes what its SDK collects and how to declare it; fill the App Store privacy questions from that page, not from memory. In outline, the rewarded-ads SDK means declaring Identifiers (Device ID), Usage Data (advertising data, product interaction), Diagnostics and Coarse Location (from the IP address), used for Third-Party Advertising, and answering "Yes" to tracking, because the advertising identifier is used when the player allows it. The owner must confirm each answer against Google's current page before submitting. The public policy is `site/privacy.html`, served at https://berkkilic-cyber.github.io/ai-race/privacy.html once GitHub Pages is on for the `gh-pages` branch.
+
+## Sending this text to App Store Connect
+
+`store.config.json` (repo root) holds the name, subtitle, keywords, description, promotional text, What's New and the support and privacy addresses for 20 App Store languages. It is generated; do not edit it by hand.
+
+```
+node scripts/marketing/store-locales.js   # checks limits, rewrites STORE_LOCALES.md
+node scripts/marketing/store-config.js    # rewrites store.config.json
+eas metadata:push                         # sends it to App Store Connect (asks for the Apple sign-in)
+```
+
+The app must already exist in App Store Connect (the first `eas submit` or creating it by hand does that). The push does not send screenshots or the age-rating answers. Languages other than English and Turkish carry the English description until the game ships in that language.
+
 ## itch.io page
 
 **Tagline** (one line): Found a fictional AI lab and race four rivals to AGI. Free browser demo.
