@@ -6,6 +6,7 @@ import {
   createBufferProvider,
   createConsoleProvider,
   createMemoryProvider,
+  createPosthogProvider,
   setAnalyticsProvider,
   setUserProps,
   type AnalyticsProvider,
@@ -21,6 +22,8 @@ import { useGameStore } from '../store/game';
 import { readValue, writeValue } from '../tutorial/storage';
 import { subscribeDaily } from './daily';
 import { subscribeHabits } from './habits';
+import { liveAds } from '../ads/admobIds';
+import { POSTHOG_HOST, POSTHOG_KEY, postJson } from './vendor';
 import { flushTaps, subscribeAds, subscribeErrors, subscribeGarage, subscribeMeta, subscribeRace, subscribeTutorial } from './subscriptions';
 
 /** AsyncStorage (memory fallback) through the tutorial's tiny key-value helper. */
@@ -64,18 +67,22 @@ function locale(): string {
   }
 }
 
+const isJest = typeof process !== 'undefined' && process.env?.JEST_WORKER_ID !== undefined;
+const isDev = typeof __DEV__ !== 'undefined' && __DEV__;
 const devBuild = typeof __DEV__ !== 'undefined' && __DEV__ && !(typeof process !== 'undefined' && process.env?.JEST_WORKER_ID);
 
 export interface InstallOptions {
   storage?: StorageAdapter;
   /** One console line per event (default: development builds only). */
   console?: boolean;
+  /** Send events to the analytics service (default: when a key is set, outside development and tests). */
+  vendor?: boolean;
 }
 
 /**
  * Installs the analytics layer once: the local buffer (rolling log in storage), a memory
  * copy for the debug view, the console in development, the session tracker and the store
- * subscriptions. Sends nothing over the network. Safe to call again (returns the same).
+ * subscriptions. Sends nothing over the network unless an analytics key is set (vendor.ts). Safe to call again (returns the same).
  */
 export function installAnalytics(opts: InstallOptions = {}): AnalyticsRuntime {
   if (runtime) return runtime;
@@ -84,6 +91,9 @@ export function installAnalytics(opts: InstallOptions = {}): AnalyticsRuntime {
   const memory = createMemoryProvider(200);
   const providers: AnalyticsProvider[] = [buffer, memory];
   if (opts.console ?? devBuild) providers.push(createConsoleProvider());
+  if (opts.vendor ?? (POSTHOG_KEY !== '' && !isDev && !isJest)) {
+    providers.push(createPosthogProvider({ apiKey: POSTHOG_KEY, host: POSTHOG_HOST, send: postJson, common: { env: liveAds() ? 'store' : 'test' } }));
+  }
   const provider = combineProviders(...providers);
   setAnalyticsProvider(provider);
   const info = buildInfo();

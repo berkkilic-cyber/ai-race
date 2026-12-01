@@ -26,6 +26,7 @@ export { ANALYTICS_TAG, createConsoleProvider } from './providers/console';
 export { createMemoryProvider, type MemoryProvider } from './providers/memory';
 export { combineProviders } from './providers/multi';
 export { noopProvider } from './providers/noop';
+export { POSTHOG_BATCH, POSTHOG_CAP, POSTHOG_DELAY_MS, createPosthogProvider, type PosthogOptions, type PosthogProvider } from './providers/posthog';
 export {
   appBackgrounded,
   appForegrounded,

@@ -140,3 +140,14 @@ Requirements: works with Expo SDK 58 (managed workflow, EAS builds), no advertis
 - Adding it: `@react-native-firebase/app` and `/analytics`, plugin entries in app config, Firebase project files, a new development build and store build, a provider of about 20 lines.
 
 **Recommendation: PostHog.** It is the only one of the three that gives D1/D7/D30 retention and the first-run funnel out of the box, installs with Expo packages only, keeps working offline, and its free tier is fifty times Aptabase's. Confirm it collects no advertising identifier on iOS before the first release build. Do not install it until the owner approves the vendor.
+
+## Sending events to PostHog
+
+`src/analytics/providers/posthog.ts` posts batched events to PostHog's public batch endpoint over HTTPS: no SDK, no native code, no new dependency. It is off until `POSTHOG_KEY` in `src/ui/analytics/vendor.ts` is filled in (a project key, `phc_...`, which is public by design), and it never runs in development or in tests.
+
+- The only identifier is the random install id. Person profiles are switched off per event (`$process_person_profile: false`).
+- Every event carries `env`: `store` for an App Store build, `test` for everything else (preview builds, the browser demo), so test traffic can be filtered out of the dashboards.
+- Events wait up to 20 seconds or 40 events, are sent when the app goes to the background, and are kept (up to 500) while offline.
+- Host: EU ingestion by default (`POSTHOG_HOST`).
+
+In PostHog, the retention table (first event `app_open`, returning event `app_open`, by day) gives day-1, day-7 and day-30 directly; the funnel `app_open → tutorial_complete → run_start → run_end` gives first-session completion; `ad_completed` per active user gives ads per daily player.

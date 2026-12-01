@@ -14,7 +14,7 @@ const path = require('path');
 
 const root = path.join(__dirname, '..', '..');
 const dir = path.join(root, 'docs', 'marketing');
-const SITE = 'https://berkkilic-cyber.github.io/ai-race';
+const SITE = 'https://airace.bkpersonalprojects.com';
 const store = fs.readFileSync(path.join(dir, 'STORE.md'), 'utf8');
 const { locales } = JSON.parse(fs.readFileSync(path.join(dir, 'store-locales.json'), 'utf8'));
 
