@@ -10,7 +10,7 @@ const _ = ' ';
 
 afterEach(() => setCurrentLocale('en'));
 
-describe.each(['es', 'pt', 'de'] as Locale[])('format in %s', (locale) => {
+describe.each(['pt', 'de'] as Locale[])('format in %s', (locale) => {
   beforeEach(() => setCurrentLocale(locale));
 
   it('cash: decimal comma, K / M / B / T after a no-break space, dollar sign after', () => {
@@ -44,6 +44,47 @@ describe.each(['es', 'pt', 'de'] as Locale[])('format in %s', (locale) => {
     expect(fmtDuration(245_000)).toBe('4m 05s');
     expect(fmtAmount(2.5)).toBe('2,5');
     expect(fmtAmount(12345)).toBe(`12,3${_}K`);
+    expect(fmtAmount(1.5e15)).toBe(`1,5${_}Qa`);
+    expect(fmtAmount(1.23e72)).toBe('1,23e72');
+  });
+});
+
+describe('format in es', () => {
+  beforeEach(() => setCurrentLocale('es'));
+
+  it('cash: as pt / de, but 10^9 is "mM" (mil millones) and 10^12 is "B" (billón)', () => {
+    expect(fmtCash(850)).toBe(`850${_}M${_}$`);
+    expect(fmtCash(1200)).toBe(`1,2${_}mM${_}$`);
+    expect(fmtCash(2.5e6)).toBe(`2,5${_}B${_}$`);
+    expect(fmtCash(0.04)).toBe(`0,04${_}M${_}$`);
+    expect(fmtCash(-40)).toBe(`-40${_}M${_}$`);
+  });
+
+  it('compact numbers and users', () => {
+    expect(fmtCompact(950)).toBe('950');
+    expect(fmtCompact(1234)).toBe(`1,2${_}K`);
+    expect(fmtCompact(3.4e6)).toBe(`3,4${_}M`);
+    expect(fmtCompact(3.45)).toBe('3,5');
+    expect(fmtUsers(1400)).toBe(`1,4${_}mM`);
+  });
+
+  it('thousands with a dot, percent after the number with no space', () => {
+    expect(fmtInt(1234567)).toBe('1.234.567');
+    expect(fmtPct(0.43)).toBe('43%');
+    expect(fmtPct(0.004)).toBe('0,4%');
+    expect(fmtPct(-0.05)).toBe('-5%');
+    expect(pctText('12.5')).toBe('12,5%');
+  });
+
+  it('decimals, hours, durations (English letters, also the Spanish ones) and idle amounts', () => {
+    expect(fmtNum(1.5)).toBe('1,5');
+    expect(fmtFixed(82, 1)).toBe('82,0');
+    expect(fmtHours(0.5)).toBe('0,5 h');
+    expect(fmtDuration(245_000)).toBe('4m 05s');
+    expect(fmtAmount(2.5)).toBe('2,5');
+    expect(fmtAmount(12345)).toBe(`12,3${_}K`);
+    expect(fmtAmount(4.2e9)).toBe(`4,2${_}mM`);
+    expect(fmtAmount(7e12)).toBe(`7${_}B`);
     expect(fmtAmount(1.5e15)).toBe(`1,5${_}Qa`);
     expect(fmtAmount(1.23e72)).toBe('1,23e72');
   });
