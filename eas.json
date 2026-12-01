@@ -21,6 +21,13 @@
       "env": {
         "EXPO_PUBLIC_ADS_LIVE": "1"
       }
+    },
+    "testflight": {
+      "extends": "production",
+      "channel": "preview",
+      "env": {
+        "EXPO_PUBLIC_ADS_LIVE": "0"
+      }
     }
   },
   "submit": {

@@ -23,6 +23,8 @@ Start-up order in a real build (`src/ui/ads/installAds.ts`): Apple's tracking pr
 
 **Live ads are served only by a store build.** The production profile in `eas.json` sets `EXPO_PUBLIC_ADS_LIVE=1`; development and preview builds use Google's sample units and show test ads (labelled "Test Ad"), so nobody can tap a live ad by accident. AdMob suspends accounts for tapping your own live ads. An over-the-air update for the production channel must be published with the same variable set, or it would switch store players to test ads.
 
+For TestFlight, build with the `testflight` profile (`eas build --profile testflight --platform ios`): a store-signed build that still shows test ads, so the owner and testers can tap freely. The build sent for App Store review is `--profile production`.
+
 Changing an app id needs a new native build; a unit id can go out as an update.
 
 ## Dependencies added (and why)
