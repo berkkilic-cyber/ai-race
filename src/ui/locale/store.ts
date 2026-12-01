@@ -2,7 +2,7 @@ import { Platform } from 'react-native';
 import { create } from 'zustand';
 
 import { readValue, writeValue } from '../tutorial/storage';
-import { getCurrentLocale, isLocale, setCurrentLocale, type Locale } from './current';
+import { getCurrentLocale, isLocale, isReadyLocale, setCurrentLocale, type Locale } from './current';
 import { detectDeviceLocale, urlLocale } from './detect';
 
 /** AsyncStorage key of the player's language choice. */
@@ -83,7 +83,8 @@ if (override === null) {
       // A choice made while loading wins over the saved one.
       const chosenMeanwhile = useLocaleStore.getState().loaded;
       useLocaleStore.setState({ loaded: true });
-      if (isLocale(saved) && !chosenMeanwhile) show(saved);
+      // A saved locale that is no longer offered (not ready) is ignored.
+      if (isReadyLocale(saved) && !chosenMeanwhile) show(saved);
     })
     .catch(() => useLocaleStore.setState({ loaded: true }));
 }

@@ -1,6 +1,6 @@
 import type { TextStyle } from 'react-native';
 
-import { getCurrentLocale, type Locale } from './current';
+import { getCurrentLocale, localeInfo, type Locale } from './current';
 
 /**
  * Locale-aware casing: the one place the UI changes the case of visible text.
@@ -10,15 +10,24 @@ import { getCurrentLocale, type Locale } from './current';
  * (Android uses the device locale, not the app's), so text in Turkish must be cased here,
  * in JS, before it reaches a Text. The mapping is done by hand rather than with
  * `toLocaleUpperCase('tr')` so it is the same on every JS engine.
+ *
+ * Each locale's rule is its registry `casing` (./registry.ts): only Turkish is special; every
+ * other language (German ß -> SS included) uses the default JS mapping, but still goes
+ * through these helpers so a new rule needs no change elsewhere.
  */
 
+/** True when the locale needs its own case mapping in JS (the platform's would be wrong). */
+export function hasSpecialCasing(locale: Locale = getCurrentLocale()): boolean {
+  return localeInfo(locale).casing !== 'default';
+}
+
 export function upper(text: string, locale: Locale = getCurrentLocale()): string {
-  if (locale === 'tr') return text.replace(/i/g, 'İ').replace(/ı/g, 'I').toUpperCase();
+  if (localeInfo(locale).casing === 'tr') return text.replace(/i/g, 'İ').replace(/ı/g, 'I').toUpperCase();
   return text.toUpperCase();
 }
 
 export function lower(text: string, locale: Locale = getCurrentLocale()): string {
-  if (locale === 'tr') return text.replace(/I/g, 'ı').replace(/İ/g, 'i').toLowerCase();
+  if (localeInfo(locale).casing === 'tr') return text.replace(/I/g, 'ı').replace(/İ/g, 'i').toLowerCase();
   return text.toLowerCase();
 }
 

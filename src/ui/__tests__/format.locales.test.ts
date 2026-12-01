@@ -1,0 +1,71 @@
+/**
+ * Number text in the registered locales without their own test file (English: format.test.ts,
+ * Turkish: format.tr.test.ts). Their rules: src/ui/locale/registry.ts, docs/LOCALES.md.
+ */
+import { fmtAmount, fmtCash, fmtCompact, fmtDuration, fmtFixed, fmtHours, fmtInt, fmtNum, fmtPct, fmtUsers, pctText } from '../format';
+import { setCurrentLocale, type Locale } from '../locale/current';
+
+/** No-break space, as format.ts writes it between a number and its unit. */
+const _ = ' ';
+
+afterEach(() => setCurrentLocale('en'));
+
+describe.each(['es', 'pt', 'de'] as Locale[])('format in %s', (locale) => {
+  beforeEach(() => setCurrentLocale(locale));
+
+  it('cash: decimal comma, K / M / B / T after a no-break space, dollar sign after', () => {
+    expect(fmtCash(850)).toBe(`850${_}M${_}$`);
+    expect(fmtCash(1200)).toBe(`1,2${_}B${_}$`);
+    expect(fmtCash(2.5e6)).toBe(`2,5${_}T${_}$`);
+    expect(fmtCash(0.04)).toBe(`0,04${_}M${_}$`);
+    expect(fmtCash(-40)).toBe(`-40${_}M${_}$`);
+  });
+
+  it('compact numbers and users', () => {
+    expect(fmtCompact(950)).toBe('950');
+    expect(fmtCompact(1234)).toBe(`1,2${_}K`);
+    expect(fmtCompact(3.4e6)).toBe(`3,4${_}M`);
+    expect(fmtCompact(3.45)).toBe('3,5');
+    expect(fmtUsers(1400)).toBe(`1,4${_}B`);
+  });
+
+  it('thousands with a dot, percent after the number with no space', () => {
+    expect(fmtInt(1234567)).toBe('1.234.567');
+    expect(fmtPct(0.43)).toBe('43%');
+    expect(fmtPct(0.004)).toBe('0,4%');
+    expect(fmtPct(-0.05)).toBe('-5%');
+    expect(pctText('12.5')).toBe('12,5%');
+  });
+
+  it('decimals, hours, durations and idle amounts', () => {
+    expect(fmtNum(1.5)).toBe('1,5');
+    expect(fmtFixed(82, 1)).toBe('82,0');
+    expect(fmtHours(0.5)).toBe('0,5 h');
+    expect(fmtDuration(245_000)).toBe('4m 05s');
+    expect(fmtAmount(2.5)).toBe('2,5');
+    expect(fmtAmount(12345)).toBe(`12,3${_}K`);
+    expect(fmtAmount(1.5e15)).toBe(`1,5${_}Qa`);
+    expect(fmtAmount(1.23e72)).toBe('1,23e72');
+  });
+});
+
+describe('format in fr', () => {
+  beforeEach(() => setCurrentLocale('fr'));
+
+  it('as es / pt / de, but thousands grouped with a no-break space', () => {
+    expect(fmtInt(1234567)).toBe(`1${_}234${_}567`);
+    expect(fmtInt(999)).toBe('999');
+    expect(fmtCash(1200)).toBe(`1,2${_}B${_}$`);
+    expect(fmtCompact(1234)).toBe(`1,2${_}K`);
+    expect(fmtPct(0.43)).toBe('43%');
+    expect(fmtNum(1.5)).toBe('1,5');
+  });
+});
+
+describe('English and Turkish keep their formats', () => {
+  it('spot checks', () => {
+    expect([fmtCash(1200), fmtCompact(1234), fmtInt(1234567), fmtPct(0.43), fmtAmount(12345)]).toEqual(['$1.2B', '1.2K', '1,234,567', '43%', '12.3K']);
+    setCurrentLocale('tr');
+    expect([fmtCash(1200), fmtCompact(1234), fmtInt(1234567), fmtPct(0.43), fmtAmount(12345)]).toEqual([`1,2${_}Mr${_}$`, `1,2${_}B`, '1.234.567', '%43', `12,3${_}B`]);
+  });
+});

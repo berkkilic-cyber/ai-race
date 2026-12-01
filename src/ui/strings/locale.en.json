@@ -2,7 +2,15 @@
   "ui.locale.label": "Language",
   "ui.locale.en": "English",
   "ui.locale.tr": "Türkçe",
+  "ui.locale.es": "Español",
+  "ui.locale.pt": "Português (Brasil)",
+  "ui.locale.de": "Deutsch",
+  "ui.locale.fr": "Français",
   "ui.locale.short.en": "EN",
   "ui.locale.short.tr": "TR",
+  "ui.locale.short.es": "ES",
+  "ui.locale.short.pt": "PT",
+  "ui.locale.short.de": "DE",
+  "ui.locale.short.fr": "FR",
   "ui.locale.switchTo": "Language: {language}"
 }

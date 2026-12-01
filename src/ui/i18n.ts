@@ -1,61 +1,29 @@
 import type { ActionFailure, ContentPack, LabId, LabState, RegionId } from '@/engine';
 
 import { DEFAULT_PACK_ID, getPackEntry } from './packs';
-import uiStrings from './strings/en.json';
-import difficultyStrings from './strings/difficulty.en.json';
-import eventsStrings from './strings/events.en.json';
-import momentsStrings from './strings/moments.en.json';
-import raceStrings from './strings/race.en.json';
-import startStrings from './strings/start.en.json';
-import treesStrings from './strings/trees.en.json';
-import tutorialStrings from './strings/tutorial.en.json';
-import garageStrings from './strings/garage.en.json';
-import feelStrings from './strings/feel.en.json';
-import analyticsStrings from './strings/analytics.en.json';
-import sprintStrings from './strings/sprint.en.json';
-import metaStrings from './strings/meta.en.json';
-import demoStrings from './strings/demo.en.json';
-import dailyStrings from './strings/daily.en.json';
-import missionsStrings from './strings/missions.en.json';
 import { readableOn } from './color';
 import { colors, isDark, shape } from './theme';
 import { lowerFirst, upperFirst } from './locale/casing';
 import { BASE_LOCALE, getCurrentLocale, type Locale } from './locale/current';
-// Turkish: the same one-file-per-feature pattern (see UI_TR below).
-import uiStringsTr from './strings/tr.json';
-import difficultyStringsTr from './strings/difficulty.tr.json';
-import eventsStringsTr from './strings/events.tr.json';
-import momentsStringsTr from './strings/moments.tr.json';
-import raceStringsTr from './strings/race.tr.json';
-import startStringsTr from './strings/start.tr.json';
-import treesStringsTr from './strings/trees.tr.json';
-import tutorialStringsTr from './strings/tutorial.tr.json';
-import garageStringsTr from './strings/garage.tr.json';
-import feelStringsTr from './strings/feel.tr.json';
-import analyticsStringsTr from './strings/analytics.tr.json';
-import sprintStringsTr from './strings/sprint.tr.json';
-import metaStringsTr from './strings/meta.tr.json';
-import demoStringsTr from './strings/demo.tr.json';
-import dailyStringsTr from './strings/daily.tr.json';
-import missionsStringsTr from './strings/missions.tr.json';
-import localeStrings from './strings/locale.en.json';
-import localeStringsTr from './strings/locale.tr.json';
+// UI strings, one index per locale (each spreads that locale's feature files).
+import uiEn from './strings/index.en';
+import uiTr from './strings/index.tr';
+import uiEs from './strings/index.es';
+import uiPt from './strings/index.pt';
+import uiDe from './strings/index.de';
+import uiFr from './strings/index.fr';
 
 export type Params = Record<string, string | number>;
 
-const LOCALE = 'en';
-/** Shared captions plus one file per feature, so feature tasks never edit the same file. */
-const UI: Record<string, string> = { ...uiStrings, ...treesStrings, ...eventsStrings, ...startStrings, ...tutorialStrings, ...momentsStrings, ...raceStrings, ...garageStrings, ...difficultyStrings, ...feelStrings, ...analyticsStrings, ...sprintStrings, ...metaStrings, ...demoStrings, ...dailyStrings, ...missionsStrings };
+const LOCALE = BASE_LOCALE;
 
 /**
- * Strings per locale. A new feature file is ONE import and ONE spread per language: the
- * English file (`<feature>.en.json`) in the UI line above, its Turkish file
- * (`<feature>.tr.json`) in UI_TR once translated. A key missing in Turkish falls back to
- * English (`npm run i18n:check` lists them).
+ * UI strings per locale, one entry per registered locale (src/ui/locale/registry.ts; the type
+ * makes a missing one a compile error). English is complete; in every other locale each key
+ * is optional and falls back to English (`npm run i18n:check` lists the missing ones). A new
+ * feature file is one import and one spread in each `strings/index.<locale>.ts`.
  */
-const UI_TR: Record<string, string> = { ...uiStringsTr, ...treesStringsTr, ...eventsStringsTr, ...startStringsTr, ...tutorialStringsTr, ...momentsStringsTr, ...raceStringsTr, ...garageStringsTr, ...difficultyStringsTr, ...localeStringsTr, ...feelStringsTr, ...analyticsStringsTr, ...sprintStringsTr, ...metaStringsTr, ...demoStringsTr, ...dailyStringsTr, ...missionsStringsTr };
-const UI_EXTRA: Record<string, string> = { ...localeStrings };
-const UI_BY_LOCALE: Record<Locale, Record<string, string>> = { en: { ...UI, ...UI_EXTRA }, tr: UI_TR };
+const UI_BY_LOCALE: Record<Locale, Record<string, string>> = { en: uiEn, tr: uiTr, es: uiEs, pt: uiPt, de: uiDe, fr: uiFr };
 
 /** Params whose values are lab ids, resolved to lab names. */
 const LAB_PARAMS = new Set(['lab', 'rival']);
@@ -113,8 +81,8 @@ function lookup(key: string): string | undefined {
   const own = context.pack.strings[locale]?.[key] ?? UI_BY_LOCALE[locale]?.[key];
   if (own !== undefined) return own;
   const base = baseLookup(key);
-  if (base !== undefined && !warnedFallback.has(key)) {
-    warnedFallback.add(key);
+  if (base !== undefined && !warnedFallback.has(`${locale}:${key}`)) {
+    warnedFallback.add(`${locale}:${key}`);
     if (typeof __DEV__ !== 'undefined' && __DEV__) console.warn(`[i18n] no ${locale} text for ${key}, using ${LOCALE}`);
   }
   return base;
