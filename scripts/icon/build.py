@@ -1,72 +1,70 @@
-"""Draws the app icon as 32x32 pixel art and writes every size the app needs.
+"""Draws the app icon and writes every size the app needs.
 
 Run: python3 scripts/icon/build.py   (needs Pillow)
-The picture: the game's monitor mascot, its screen showing a bar chart whose last bar
-breaks out through the top of the frame. That is the name: the score goes up, whatever it takes.
+The picture: the game's monitor mascot looking smug (half-closed eyes, a smirk) on a dark
+blue background. Drawn at 2048 and scaled down so the edges are smooth.
 """
 import os
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFilter
 
-N = 32
-BG_TOP, BG_BOT = (20, 44, 62), (11, 22, 32)
-OUT, AMBER, AMBER_D, AMBER_L = (5, 9, 13), (255, 167, 38), (201, 120, 16), (255, 204, 120)
-SCREEN, GREEN, GREEN_D, TEAL = (9, 18, 27), (69, 255, 92), (30, 150, 60), (47, 214, 195)
+S = 2048
+AMBER, AMBER_L, GREEN, INK, SCREEN = (255, 167, 38), (255, 196, 96), (69, 255, 92), (5, 9, 13), (8, 16, 24)
+BG_IN, BG_OUT = (34, 74, 104), (9, 18, 28)
 
-def draw(with_bg=True):
-    im = Image.new('RGBA', (N, N), (0, 0, 0, 0))
-    px = im.load()
-    def rect(x0, y0, x1, y1, c):
-        for y in range(y0, y1 + 1):
-            for x in range(x0, x1 + 1):
-                if 0 <= x < N and 0 <= y < N:
-                    px[x, y] = c + (255,)
-    if with_bg:
-        for y in range(N):
-            t = y / (N - 1)
-            rect(0, y, N - 1, y, tuple(round(a + (b - a) * t) for a, b in zip(BG_TOP, BG_BOT)))
-    # stand and base
-    rect(13, 25, 18, 27, OUT); rect(14, 25, 17, 26, AMBER_D)
-    rect(8, 27, 23, 29, OUT); rect(9, 28, 22, 28, AMBER)
-    # monitor: outline, frame, screen
-    rect(2, 5, 29, 25, OUT)
-    rect(3, 6, 28, 24, AMBER)
-    rect(3, 6, 28, 6, AMBER_L); rect(3, 24, 28, 24, AMBER_D)
-    rect(5, 8, 26, 22, SCREEN)
-    # eyes
-    rect(8, 10, 10, 12, GREEN); rect(15, 10, 17, 12, GREEN)
-    # bars, rising to the right
-    for x, top in ((7, 20), (11, 18), (15, 16), (19, 14)):
-        rect(x, top, x + 2, 22, TEAL)
-    # the last bar breaks through the frame and out of the top
-    rect(22, 3, 26, 22, OUT)
-    rect(23, 4, 25, 22, GREEN)
-    rect(25, 4, 25, 22, GREEN_D)
-    # arrow head
-    rect(21, 3, 27, 4, OUT); rect(22, 2, 26, 2, OUT); rect(23, 1, 25, 1, OUT); rect(24, 0, 24, 0, OUT)
-    rect(22, 3, 26, 3, GREEN); rect(23, 2, 25, 2, GREEN); rect(24, 1, 24, 1, GREEN)
+def background():
+    small = Image.new('RGB', (64, 64)); sp = small.load()
+    for y in range(64):
+        for x in range(64):
+            d = min(1, (((x - 32) / 40) ** 2 + ((y - 26) / 40) ** 2) ** 0.5)
+            sp[x, y] = tuple(round(a + (b - a) * d) for a, b in zip(BG_IN, BG_OUT))
+    return small.resize((S, S), Image.BICUBIC).convert('RGBA')
+
+def layer():
+    return Image.new('RGBA', (S, S), (0, 0, 0, 0))
+
+def mascot(shadow=True, mono=False):
+    """The monitor and its face on a transparent canvas. mono: one flat colour, face cut out."""
+    im = layer()
+    body, hi, ink, screen, face = (AMBER, AMBER_L, INK, SCREEN, GREEN) if not mono else ((255, 255, 255),) * 3 + ((0, 0, 0), (255, 255, 255))
+    if shadow and not mono:
+        sh = layer(); ImageDraw.Draw(sh).rounded_rectangle((330, 470, 1800, 1700), 200, fill=(0, 0, 0, 150))
+        im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(50)))
+    L = layer(); d = ImageDraw.Draw(L)
+    d.rounded_rectangle((280, 380, 1768, 1560), 210, fill=ink)
+    d.rounded_rectangle((320, 420, 1728, 1520), 180, fill=body)
+    d.rounded_rectangle((320, 420, 1728, 620), 180, fill=hi); d.rectangle((320, 520, 1728, 640), fill=body)
+    d.rounded_rectangle((450, 550, 1598, 1390), 110, fill=screen if not mono else (0, 0, 0, 0))
+    d.rounded_rectangle((860, 1560, 1188, 1700), 30, fill=ink)
+    d.rounded_rectangle((640, 1680, 1408, 1800), 60, fill=ink)
+    d.rounded_rectangle((680, 1708, 1368, 1772), 32, fill=body)
+    im.alpha_composite(L)
+    F = layer(); d = ImageDraw.Draw(F)
+    for cx in (760, 1250):                       # half-closed eyes
+        d.ellipse((cx - 120, 680, cx + 120, 920), fill=face)
+        d.rectangle((cx - 140, 660, cx + 140, 790), fill=(0, 0, 0, 0))
+        d.rounded_rectangle((cx - 150, 760, cx + 150, 810), 25, fill=face)
+    d.arc((820, 930, 1330, 1250), 20, 120, fill=face, width=56)   # smirk
+    if not mono:
+        g = F.filter(ImageFilter.GaussianBlur(36)); g.putalpha(g.getchannel('A').point(lambda v: int(v * 0.9)))
+        im.alpha_composite(g)
+    im.alpha_composite(F)
     return im
 
 def save(im, path, size):
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    im.resize((size, size), Image.NEAREST).save(path)
+    im.resize((size, size), Image.LANCZOS).save(path)
+
+def inset(art, scale):
+    """The art shrunk into the middle of the canvas (Android masks the outer third)."""
+    out = layer(); n = round(S * scale); small = art.resize((n, n), Image.LANCZOS)
+    out.alpha_composite(small, ((S - n) // 2, (S - n) // 2)); return out
 
 root = os.path.join(os.path.dirname(__file__), '..', '..', 'assets', 'images')
-full = draw(True)
-save(full.convert('RGB'), os.path.join(root, 'icon.png'), 1024)          # iOS and default: no transparency
+full = background(); full.alpha_composite(mascot())
+save(full.convert('RGB'), os.path.join(root, 'icon.png'), 1024)        # iOS and default: no transparency
 save(full.convert('RGB'), os.path.join(root, 'favicon.png'), 48)
-# Android adaptive icon: art sits in the middle 2/3 so the launcher's mask never cuts it
-fg = Image.new('RGBA', (48, 48), (0, 0, 0, 0)); fg.paste(draw(False), (8, 8))
-save(fg, os.path.join(root, 'android-icon-foreground.png'), 1056)
-bg = Image.new('RGB', (1, 32)); 
-for y in range(32):
-    t = y / 31; bg.putpixel((0, y), tuple(round(a + (b - a) * t) for a, b in zip(BG_TOP, BG_BOT)))
-bg.resize((1056, 1056), Image.NEAREST).save(os.path.join(root, 'android-icon-background.png'))
-mono = fg.copy(); mp = mono.load()
-for y in range(48):
-    for x in range(48):
-        r, g, b, a = mp[x, y]
-        mp[x, y] = (255, 255, 255, 255 if a and (r, g, b) not in (OUT, SCREEN) else 0)
-save(mono, os.path.join(root, 'android-icon-monochrome.png'), 432)
-# splash: the mascot alone on transparent
-save(draw(False), os.path.join(root, 'splash-icon.png'), 512)
+save(inset(mascot(), 0.62), os.path.join(root, 'android-icon-foreground.png'), 1056)
+save(background().convert('RGB'), os.path.join(root, 'android-icon-background.png'), 1056)
+save(inset(mascot(mono=True), 0.62), os.path.join(root, 'android-icon-monochrome.png'), 432)
+save(mascot(shadow=False), os.path.join(root, 'splash-icon.png'), 512)
 print('icons written')
