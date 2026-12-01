@@ -139,7 +139,7 @@
   "ui.strip.tapHint": "Toque para detalhes",
   "ui.explain.model.title": "Seu modelo",
   "ui.explain.model.running": "Você roda o Modelo {tier}.",
-  "ui.explain.model.none": "Você ainda não tem modelo. Compre {node} na árvore Capacidade para lançar o primeiro.",
+  "ui.explain.model.none": "Você ainda não tem modelo. Compre {node} na árvore Poder para lançar o primeiro.",
   "ui.explain.model.stuck": "O Modelo {owned} precisa de {required} de computação. Você tem {compute}. Construa ou melhore data centers.",
   "ui.explain.model.stuckWhy": "Você tem o Modelo {owned}, mas a computação limita o que você consegue rodar, então ainda roda o Modelo {running}. Modelos melhores se espalham mais rápido e levam você rumo à AGI.",
   "ui.explain.model.next": "Próximo: {node} precisa de {required} de computação para rodar. Você tem {compute}.",

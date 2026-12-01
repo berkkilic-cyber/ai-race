@@ -1,7 +1,7 @@
 {
   "ui.trees.count": "{owned}/{total}",
   "ui.trees.pickerLabel": "{tree}: {owned} de {total} compradas",
-  "ui.trees.state.owned": "Comprada",
+  "ui.trees.state.owned": "Ativa",
   "ui.trees.state.buyable": "Pronta para comprar",
   "ui.trees.state.expensive": "Ainda sem verba",
   "ui.trees.state.available": "Disponível",
@@ -16,7 +16,6 @@
   "ui.trees.noEffects": "Sem efeito duradouro",
   "ui.trees.tileLabel": "{name}, {state}, {cost}",
   "ui.trees.badge": "Melhorias prontas para comprar: {count}",
-
   "ui.trees.stat.spreadRate": "expansão",
   "ui.trees.stat.seedChance": "chance de chegar a novas regiões",
   "ui.trees.stat.cashIncome": "renda em {cash}",
@@ -32,7 +31,6 @@
   "ui.trees.stat.nodeCost": "custo de melhoria",
   "ui.trees.stat.acquireCost": "custo de compra",
   "ui.trees.stat.banDuration": "duração do ban",
-
   "ui.trees.line.mul": "{amount}% {stat}",
   "ui.trees.line.add": "{amount} pts {stat}",
   "ui.trees.line.where": "{line} em {where}",
@@ -49,16 +47,13 @@
   "ui.trees.line.dcDisable": "Fora do ar em {where}: {dataCentre}",
   "ui.trees.line.dcDestroy": "Destruído em {where}: {dataCentre}",
   "ui.trees.line.tier": "Libera {model} nível {tier}",
-
   "ui.trees.target.rivals": "os rivais",
   "ui.trees.target.leadRival": "o rival na liderança",
   "ui.trees.target.randomRival": "um rival qualquer",
-
   "ui.trees.scope.home": "sua região sede",
   "ui.trees.scope.all": "todas as regiões",
   "ui.trees.scope.random": "{count} das suas regiões",
   "ui.trees.scope.top": "suas {count} maiores regiões",
-
   "ui.trees.tag.default": "regiões {tag}",
   "ui.trees.tag.eu": "regiões da UE",
   "ui.trees.tag.europe": "regiões europeias",
@@ -77,6 +72,5 @@
   "ui.trees.tag.strict": "regiões rígidas",
   "ui.trees.tag.island": "regiões insulares",
   "ui.trees.tag.remote": "regiões remotas",
-
   "ui.trees.flag.canAcquire": "Permite comprar rivais"
 }
