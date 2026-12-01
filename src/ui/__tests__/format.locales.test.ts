@@ -10,7 +10,7 @@ const _ = ' ';
 
 afterEach(() => setCurrentLocale('en'));
 
-describe.each(['es', 'pt', 'de'] as Locale[])('format in %s', (locale) => {
+describe.each(['es', 'pt'] as Locale[])('format in %s', (locale) => {
   beforeEach(() => setCurrentLocale(locale));
 
   it('cash: decimal comma, K / M / B / T after a no-break space, dollar sign after', () => {
@@ -44,6 +44,48 @@ describe.each(['es', 'pt', 'de'] as Locale[])('format in %s', (locale) => {
     expect(fmtDuration(245_000)).toBe('4m 05s');
     expect(fmtAmount(2.5)).toBe('2,5');
     expect(fmtAmount(12345)).toBe(`12,3${_}K`);
+    expect(fmtAmount(1.5e15)).toBe(`1,5${_}Qa`);
+    expect(fmtAmount(1.23e72)).toBe('1,23e72');
+  });
+});
+
+describe('format in de', () => {
+  beforeEach(() => setCurrentLocale('de'));
+
+  it('cash: decimal comma, Tsd / Mio / Mrd / Bio after a no-break space, dollar sign after', () => {
+    expect(fmtCash(850)).toBe(`850${_}Mio${_}$`);
+    expect(fmtCash(1200)).toBe(`1,2${_}Mrd${_}$`);
+    expect(fmtCash(2.5e6)).toBe(`2,5${_}Bio${_}$`);
+    expect(fmtCash(0.04)).toBe(`0,04${_}Mio${_}$`);
+    expect(fmtCash(-40)).toBe(`-40${_}Mio${_}$`);
+  });
+
+  it('compact numbers and users', () => {
+    expect(fmtCompact(950)).toBe('950');
+    expect(fmtCompact(1234)).toBe(`1,2${_}Tsd`);
+    expect(fmtCompact(3.4e6)).toBe(`3,4${_}Mio`);
+    expect(fmtCompact(3.45)).toBe('3,5');
+    expect(fmtUsers(1400)).toBe(`1,4${_}Mrd`);
+  });
+
+  it('thousands with a dot, percent after the number with no space', () => {
+    expect(fmtInt(1234567)).toBe('1.234.567');
+    expect(fmtPct(0.43)).toBe('43%');
+    expect(fmtPct(0.004)).toBe('0,4%');
+    expect(fmtPct(-0.05)).toBe('-5%');
+    expect(pctText('12.5')).toBe('12,5%');
+  });
+
+  it('decimals, hours, durations (SI letters, Tg for days) and idle amounts', () => {
+    expect(fmtNum(1.5)).toBe('1,5');
+    expect(fmtFixed(82, 1)).toBe('82,0');
+    expect(fmtHours(0.5)).toBe(`0,5${_}h`);
+    expect(fmtDuration(245_000)).toBe(`4${_}min 05${_}s`);
+    expect(fmtDuration(3 * 3600_000 + 12 * 60_000)).toBe(`3${_}h 12${_}min`);
+    expect(fmtDuration(2 * 86400_000 + 4 * 3600_000)).toBe(`2${_}Tg 4${_}h`);
+    expect(fmtDuration(12_000)).toBe(`12${_}s`);
+    expect(fmtAmount(2.5)).toBe('2,5');
+    expect(fmtAmount(12345)).toBe(`12,3${_}Tsd`);
     expect(fmtAmount(1.5e15)).toBe(`1,5${_}Qa`);
     expect(fmtAmount(1.23e72)).toBe('1,23e72');
   });

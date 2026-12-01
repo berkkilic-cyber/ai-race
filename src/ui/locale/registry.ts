@@ -94,7 +94,16 @@ export const LOCALE_TABLE = [
   },
   { code: 'es', nativeName: 'Español', short: 'ES', tags: ['es'], number: COMMA_LATIN, casing: 'default', ready: false },
   { code: 'pt', nativeName: 'Português (Brasil)', short: 'PT', tags: ['pt'], number: COMMA_LATIN, casing: 'default', ready: false },
-  { code: 'de', nativeName: 'Deutsch', short: 'DE', tags: ['de'], number: COMMA_LATIN, casing: 'default', ready: false },
+  {
+    code: 'de',
+    nativeName: 'Deutsch',
+    short: 'DE',
+    tags: ['de'],
+    // Tsd / Mio / Mrd / Bio: German has no "B" (Billion = 10^12); dots dropped to stay at three letters (docs/GLOSSARY.de.md).
+    number: { ...COMMA_LATIN, units: { K: 'Tsd', M: 'Mio', B: 'Mrd', T: 'Bio' }, duration: { d: 'Tg', h: 'h', m: 'min', s: 's' } },
+    casing: 'default',
+    ready: false,
+  },
   { code: 'fr', nativeName: 'Français', short: 'FR', tags: ['fr'], number: { ...COMMA_LATIN, group: NBSP }, casing: 'default', ready: false },
 ] as const satisfies readonly LocaleInfo[];
 
