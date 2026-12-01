@@ -99,7 +99,7 @@ export const LOCALE_TABLE = [
   // Spanish: 10^9 is "mil millones" (mM) and "billón" (B) is 10^12; see docs/GLOSSARY.es.md.
   { code: 'es', nativeName: 'Español', short: 'ES', tags: ['es'], number: { ...COMMA_LATIN, units: { K: 'K', M: 'M', B: 'mM', T: 'B' } }, casing: 'default', ready: true },
   // Portuguese (Brazil): mil / mi / bi / tri and the dollar sign first ("$1,2 bi"), as the Brazilian press writes; see docs/GLOSSARY.pt.md.
-  { code: 'pt', nativeName: 'Português (Brasil)', short: 'PT', tags: ['pt'], number: { ...COMMA_LATIN, units: { K: 'mil', M: 'mi', B: 'bi', T: 'tri' }, currency: 'before' }, casing: 'default', ready: false },
+  { code: 'pt', nativeName: 'Português (Brasil)', short: 'PT', tags: ['pt'], number: { ...COMMA_LATIN, units: { K: 'mil', M: 'mi', B: 'bi', T: 'tri' }, currency: 'before' }, casing: 'default', ready: true },
   {
     code: 'de',
     nativeName: 'Deutsch',
