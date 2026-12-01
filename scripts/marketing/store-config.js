@@ -40,10 +40,34 @@ const text = {
   tr: { description: quoted('**Description**', 1), promoText: quoted('**Promotional text**', 1), releaseNotes: quoted('**Yenilikler', 0) },
 };
 
+/** A translated description file (docs/marketing/store-description.<lang>.md), if that language has one. */
+function translated(lang) {
+  const file = path.join(dir, `store-description.${lang}.md`);
+  if (!fs.existsSync(file)) return null;
+  const md = fs.readFileSync(file, 'utf8');
+  const blocks = [];
+  let cur = null;
+  for (const line of md.split('\n')) {
+    if (line.startsWith('>')) {
+      if (!cur) blocks.push((cur = []));
+      cur.push(line.replace(/^> ?/, ''));
+    } else cur = null;
+  }
+  const texts = blocks.map((b) => b.join('\n').trim());
+  if (texts.length < 3) throw new Error(`${file}: expected three quoted blocks (description, promotional text, what's new), found ${texts.length}`);
+  const byLength = [...texts].sort((x, y) => y.length - x.length);
+  const description = byLength[0];
+  const rest = texts.filter((x) => x !== description);
+  if ([...description].length > 4000) throw new Error(`${file}: description over 4,000 characters`);
+  const promoText = rest.find((x) => [...x].length <= 170);
+  if (!promoText) throw new Error(`${file}: no promotional text of 170 characters or fewer`);
+  return { description, promoText, releaseNotes: rest.find((x) => x !== promoText) };
+}
+
 const info = {};
 for (const l of locales) {
   for (const code of l.locale.split(',').map((c) => c.trim())) {
-    const t = code === 'tr' ? text.tr : text.en;
+    const t = code === 'tr' ? text.tr : (l.kind === 'translation' && translated(code.split('-')[0])) || text.en;
     info[code] = {
       title: l.name,
       subtitle: l.subtitle,

@@ -93,7 +93,7 @@ export const LOCALE_TABLE = [
     ready: true,
   },
   // Spanish: 10^9 is "mil millones" (mM) and "billón" (B) is 10^12; see docs/GLOSSARY.es.md.
-  { code: 'es', nativeName: 'Español', short: 'ES', tags: ['es'], number: { ...COMMA_LATIN, units: { K: 'K', M: 'M', B: 'mM', T: 'B' } }, casing: 'default', ready: false },
+  { code: 'es', nativeName: 'Español', short: 'ES', tags: ['es'], number: { ...COMMA_LATIN, units: { K: 'K', M: 'M', B: 'mM', T: 'B' } }, casing: 'default', ready: true },
   { code: 'pt', nativeName: 'Português (Brasil)', short: 'PT', tags: ['pt'], number: COMMA_LATIN, casing: 'default', ready: false },
   { code: 'de', nativeName: 'Deutsch', short: 'DE', tags: ['de'], number: COMMA_LATIN, casing: 'default', ready: false },
   { code: 'fr', nativeName: 'Français', short: 'FR', tags: ['fr'], number: { ...COMMA_LATIN, group: NBSP }, casing: 'default', ready: false },

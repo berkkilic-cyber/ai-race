@@ -38,12 +38,18 @@ describe('locale registry', () => {
     }
   });
 
-  it('only English and Turkish are ready (the others have no translation yet)', () => {
-    expect(readyLocales()).toEqual(['en', 'tr']);
-    expect(isReadyLocale('tr')).toBe(true);
-    expect(isReadyLocale('es')).toBe(false);
+  it('ready languages come from the registry flag; English and Turkish are always among them', () => {
+    const ready = LOCALE_TABLE.filter((l) => l.ready).map((l) => l.code);
+    expect(readyLocales()).toEqual(ready);
+    expect(ready).toEqual(expect.arrayContaining(['en', 'tr']));
+    for (const l of LOCALES) expect(isReadyLocale(l)).toBe((ready as readonly string[]).includes(l));
     expect(isLocale('es')).toBe(true);
     expect(isLocale('xx')).toBe(false);
+  });
+
+  it('a language is only ready when every English key is translated', () => {
+    const total = Object.keys(uiEn).length;
+    for (const l of readyLocales()) if (l !== 'en') expect([l, Object.keys(uiStringsFor(l)).length]).toEqual([l, total]);
   });
 
   it('the language names in the strings match the registry', () => {
@@ -68,8 +74,9 @@ describe('device language detection', () => {
   it('maps tags by the registry, ready locales only', () => {
     expect(localeFromTag('tr-TR')).toBe('tr');
     expect(localeFromTag('en_GB')).toBe('en');
-    expect(localeFromTag('pt-BR')).toBeNull();
-    expect(localeFromTag('es-MX')).toBeNull();
+    for (const [tag, code] of [['pt-BR', 'pt'], ['es-MX', 'es'], ['de-AT', 'de'], ['fr-CA', 'fr']] as const) {
+      expect([tag, localeFromTag(tag)]).toEqual([tag, isReadyLocale(code) ? code : null]);
+    }
     expect(localeFromTag('ja-JP')).toBeNull();
   });
 
@@ -86,9 +93,9 @@ describe('device language detection', () => {
   });
 
   it('a device in a language that is not ready, or unknown, gets English', () => {
-    expect(detectDeviceLocale(['de-DE', 'tr-TR'])).toBe('en');
-    expect(detectDeviceLocale(['pt-BR'])).toBe('en');
-    expect(detectDeviceLocale(['es-ES'])).toBe('en');
+    for (const [tag, code] of [['de-DE', 'de'], ['pt-BR', 'pt'], ['es-ES', 'es'], ['fr-FR', 'fr']] as const) {
+      expect([tag, detectDeviceLocale([tag])]).toEqual([tag, isReadyLocale(code) ? code : 'en']);
+    }
     expect(detectDeviceLocale(['ja-JP'])).toBe('en');
     expect(detectDeviceLocale(['tr'])).toBe('tr');
   });
@@ -96,17 +103,21 @@ describe('device language detection', () => {
 
 describe('language picker list', () => {
   it('offers ready languages only, in registry order', () => {
-    expect(pickerLocales('en')).toEqual(['en', 'tr']);
-    expect(pickerLocales('tr')).toEqual(['en', 'tr']);
+    expect(pickerLocales('en')).toEqual(readyLocales());
+    expect(pickerLocales('tr')).toEqual(readyLocales());
   });
 
   it('keeps an active locale that is not ready (a ?lang= preview) so the selection shows', () => {
-    expect(pickerLocales('fr')).toEqual(['en', 'tr', 'fr']);
+    const unready = LOCALES.find((l) => !isReadyLocale(l));
+    if (unready) expect(pickerLocales(unready)).toEqual([...readyLocales(), unready]);
+    else expect(pickerLocales('en')).toEqual([...LOCALES]);
   });
 });
 
 describe('fallback to English per key', () => {
-  it.each(LOCALES.filter((l) => l !== 'en' && l !== 'tr' && l !== 'es'))('%s: an empty translation shows English everywhere', (locale) => {
+  // Only the languages that have no translation yet: the list shrinks as each one is filled in.
+  const untranslated: Locale[] = LOCALES.filter((l) => l !== 'en' && Object.keys(uiStringsFor(l)).length === 0);
+  (untranslated.length ? it.each(untranslated) : it.skip.each(['en' as Locale]))('%s: an empty translation shows English everywhere', (locale) => {
     jest.spyOn(console, 'warn').mockImplementation(() => undefined);
     expect(Object.keys(uiStringsFor(locale))).toEqual([]);
     setCurrentLocale(locale);
