@@ -1,6 +1,6 @@
 {
   "ui.sprint.length.title": "Partielänge",
-  "ui.sprint.length.score": "Punkte ×{mult}",
+  "ui.sprint.length.score": "Pkt. ×{mult}",
   "ui.sprint.continue.title": "Partie fortsetzen",
   "ui.sprint.continue.line": "Tag {day} · {difficulty} · {length}",
   "ui.sprint.continue.lineShort": "Tag {day}",
@@ -16,8 +16,8 @@
   "ui.sprint.menu.title": "Pausiert",
   "ui.sprint.menu.summary": "{lab} · Tag {day}",
   "ui.sprint.menu.resume": "Weiterspielen",
-  "ui.sprint.menu.saveQuit": "Speichern und beenden",
-  "ui.sprint.menu.saveQuitHint": "Zurück zum Startbildschirm. Jederzeit fortsetzbar.",
+  "ui.sprint.menu.saveQuit": "Speichern & raus",
+  "ui.sprint.menu.saveQuitHint": "Zurück zum Start. Später weiter.",
   "ui.sprint.menu.restart": "Neustart",
   "ui.sprint.menu.restartHint": "Gleiche Welt, ab Tag eins",
   "ui.sprint.menu.abandon": "Partie aufgeben",

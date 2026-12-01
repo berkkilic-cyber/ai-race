@@ -9,7 +9,7 @@
   "ui.start.next": "Weiter",
   "ui.start.back": "Zurück",
   "ui.start.nameLabel": "Dein Lab",
-  "ui.start.namePlaceholder": "Gib deinem Lab einen Namen",
+  "ui.start.namePlaceholder": "Name deines Labs",
   "ui.start.nameCount": "{count}/{max}",
   "ui.start.dice": "Zufallsname",
   "ui.start.howTo": "So geht's",
