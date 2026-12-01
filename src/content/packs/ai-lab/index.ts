@@ -31,8 +31,7 @@ import nodes from './nodes.json';
 import regions from './regions.json';
 import rivals from './rivals.json';
 import runLengths from './runLengths.json';
-import en from './strings/en.json';
-import tr from './strings/tr.json';
+import { aiLabStrings } from './strings';
 
 /**
  * JSON imports widen string literals (e.g. `tree: string`), so each file is
@@ -59,8 +58,8 @@ export const aiLabPack: ContentPack = {
   runLengths: runLengths as RunLengthDef[],
   defaultRunLength: 'full',
   // English first: it is the base locale (complete; the engine counts variants in it). Other
-  // locales may lack keys, which fall back to English in the UI.
-  strings: { en: en as Record<string, string>, tr: tr as Record<string, string> },
+  // locales may lack keys, which fall back to English in the UI (strings/index.ts).
+  strings: aiLabStrings,
 };
 
 /**

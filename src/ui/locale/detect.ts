@@ -1,12 +1,25 @@
 import { NativeModules, Platform } from 'react-native';
 
-import { BASE_LOCALE, isLocale, type Locale } from './current';
+import { BASE_LOCALE, isLocale, isReadyLocale, LOCALE_TABLE, type Locale } from './registry';
 
-/** "tr-TR", "tr_TR", "tr" -> "tr"; anything unsupported -> null. */
-export function localeFromTag(tag: unknown): Locale | null {
+/** Full tags ("pt-br") and bare languages ("pt") of the registry, each to its locale. */
+const FULL_TAGS = new Map<string, Locale>();
+const LANGUAGES = new Map<string, Locale>();
+for (const entry of LOCALE_TABLE) {
+  for (const tag of entry.tags) (tag.includes('-') ? FULL_TAGS : LANGUAGES).set(tag, entry.code);
+}
+
+/**
+ * "tr-TR", "tr_TR", "tr" -> "tr"; "pt-BR", "pt-PT" -> "pt" (by the registry's `tags`).
+ * Only ready locales unless `includeUnready`; anything else -> null.
+ */
+export function localeFromTag(tag: unknown, includeUnready = false): Locale | null {
   if (typeof tag !== 'string' || !tag) return null;
-  const lang = tag.toLowerCase().split(/[-_@.]/)[0];
-  return isLocale(lang) ? lang : null;
+  const parts = tag.toLowerCase().split(/[@.]/)[0].split(/[-_]/);
+  const lang = parts[0];
+  const found = (parts.length > 1 ? FULL_TAGS.get(`${lang}-${parts[1]}`) : undefined) ?? LANGUAGES.get(lang) ?? (isLocale(lang) ? lang : undefined);
+  if (!found) return null;
+  return includeUnready || isReadyLocale(found) ? found : null;
 }
 
 /** Device language tags, best first, from what JS and React Native already expose. */
@@ -37,9 +50,9 @@ function deviceTags(): unknown[] {
 }
 
 /**
- * First-launch locale: Turkish when the device language is Turkish, otherwise the base
- * locale. Never throws. Only the first supported tag counts, so a device set to English
- * with a Turkish region format stays English.
+ * First-launch locale: the ready locale of the device's first language tag, otherwise the
+ * base locale. Never throws. Only the first tag counts, so a device set to English with a
+ * Turkish region format stays English, and a language that is not ready gives English.
  */
 export function detectDeviceLocale(tags: unknown[] = deviceTags()): Locale {
   try {
@@ -53,13 +66,16 @@ export function detectDeviceLocale(tags: unknown[] = deviceTags()): Locale {
   return BASE_LOCALE;
 }
 
-/** Web only: `?lang=tr` / `?lang=en` overrides the saved choice (for tests and screenshots). */
+/**
+ * Web only: `?lang=tr` / `?lang=en` overrides the saved choice (for tests and screenshots).
+ * Any registered locale, ready or not, so translators can see their work before release.
+ */
 export function urlLocale(): Locale | null {
   if (Platform.OS !== 'web') return null;
   try {
     if (typeof window === 'undefined' || typeof window.location?.search !== 'string') return null;
     const m = /[?&]lang=([A-Za-z-]+)/.exec(window.location.search);
-    return m ? localeFromTag(m[1]) : null;
+    return m ? localeFromTag(m[1], true) : null;
   } catch {
     return null;
   }

@@ -1,32 +1,38 @@
 import { formatAmount, formatDuration } from '@/idle';
 
 import { t } from './i18n';
-import { getCurrentLocale } from './locale/current';
+import { getCurrentLocale, localeInfo } from './locale/current';
+import type { NumberFormat } from './locale/registry';
 
 /**
  * Number text for the UI, by hand: no Intl, no toLocaleString (slow, and engine-dependent).
- * English output is fixed by tests. Turkish (docs/GLOSSARY.tr.md, "Numbers"): decimal comma
- * ("0,5"), dot for thousands ("2.526"), percent sign first ("%43"), short units
- * B / Mn / Mr / Tn after a no-break space ("2,5 Mn"), dollar sign after the amount
- * ("1,2 Mr $"). The locale is a plain module read, so every call stays cheap.
+ * Each locale's rules are its registry `number` entry (src/ui/locale/registry.ts; the table
+ * is in docs/LOCALES.md). English output is fixed by tests. Turkish (docs/GLOSSARY.tr.md,
+ * "Numbers"): decimal comma ("0,5"), dot for thousands ("2.526"), percent sign first ("%43"),
+ * short units B / Mn / Mr / Tn after a no-break space ("2,5 Mn"), dollar sign after the
+ * amount ("1,2 Mr $"). The locale is a plain module read, so every call stays cheap.
  */
 
 /** No-break space between a number and its unit, so they never wrap apart. */
-const NBSP = ' ';
+const NBSP = '\u00a0';
 
-const isTr = () => getCurrentLocale() === 'tr';
+/** The active locale's number rules. */
+const nf = (): NumberFormat => localeInfo(getCurrentLocale()).number;
 
 function trim(n: number, digits: number): string {
   return n.toFixed(digits).replace(/\.0+$/, '').replace(/(\.\d*?)0+$/, '$1');
 }
 
 /** Decimal point -> the locale's decimal mark (a plain "1.5" string from toFixed or String). */
-function dec(s: string, tr: boolean): string {
-  return tr ? s.replace('.', ',') : s;
+function dec(s: string, f: NumberFormat): string {
+  return f.decimal === '.' ? s : s.replace('.', f.decimal);
 }
 
-/** Turkish short units for K / M / B / T. */
-const TR_UNIT: Record<string, string> = { K: 'B', M: 'Mn', B: 'Mr', T: 'Tn' };
+/** A number (already with its decimal mark) and a K / M / B / T unit, as the locale writes it. */
+function withUnit(value: string, unit: string, f: NumberFormat): string {
+  const u = (f.units as Record<string, string>)[unit] ?? unit;
+  return f.unitSpace ? `${value}${NBSP}${u}` : `${value}${u}`;
+}
 
 /** Cash is in millions: 850 -> "$850M", 1200 -> "$1.2B", 2.5e6 -> "$2.5T" (Turkish "850 Mn $", "1,2 Mr $"). */
 export function fmtCash(millions: number): string {
@@ -39,13 +45,14 @@ export function fmtCash(millions: number): string {
   else if (m >= 10) [value, unit] = [String(Math.round(m)), 'M'];
   else if (m >= 1) [value, unit] = [trim(m, 1), 'M'];
   else [value, unit] = [trim(m, 2), 'M'];
-  if (isTr()) return `${sign}${dec(value, true)}${NBSP}${TR_UNIT[unit]}${NBSP}$`;
-  return `${sign}$${value}${unit}`;
+  const f = nf();
+  const amount = withUnit(dec(value, f), unit, f);
+  return f.currency === 'after' ? `${sign}${amount}${NBSP}$` : `${sign}$${amount}`;
 }
 
 /** 950 -> "950", 1234 -> "1.2K", 3.4e6 -> "3.4M", 12.34 -> "12", 3.45 -> "3.5" (Turkish "1,2 B", "3,4 Mn"). */
 export function fmtCompact(n: number): string {
-  const tr = isTr();
+  const f = nf();
   const sign = n < 0 ? '-' : '';
   const a = Math.abs(n);
   const units: [number, string][] = [
@@ -58,11 +65,11 @@ export function fmtCompact(n: number): string {
     if (a >= size) {
       const v = a / size;
       const s = trim(v, v >= 100 ? 0 : 1);
-      return tr ? `${sign}${dec(s, true)}${NBSP}${TR_UNIT[suffix]}` : `${sign}${s}${suffix}`;
+      return sign + withUnit(dec(s, f), suffix, f);
     }
   }
   if (a >= 10) return `${sign}${Math.round(a)}`;
-  return `${sign}${dec(trim(a, 1), tr)}`;
+  return `${sign}${dec(trim(a, 1), f)}`;
 }
 
 /**
@@ -71,7 +78,7 @@ export function fmtCompact(n: number): string {
  */
 export function fmtInt(n: number): string {
   if (!Number.isFinite(n)) return '0';
-  const sep = isTr() ? '.' : ',';
+  const sep = nf().group;
   const sign = n < 0 ? '-' : '';
   const digits = String(Math.round(Math.abs(n)));
   let out = '';
@@ -99,8 +106,11 @@ export function pctText(percent: number | string): string {
 
 /** pctText for a number already written in English digits ("0.4", "-5"). */
 function pctStr(s: string): string {
-  if (!isTr()) return `${s}%`;
-  return s.charAt(0) === '-' ? `-%${dec(s.slice(1), true)}` : `%${dec(s, true)}`;
+  const f = nf();
+  const sign = s.charAt(0) === '-' ? '-' : '';
+  const digits = dec(sign ? s.slice(1) : s, f);
+  const space = f.percentSpace ? NBSP : '';
+  return f.percent === 'before' ? `${sign}%${space}${digits}` : `${sign}${digits}${space}%`;
 }
 
 /** Fraction 0..1 -> "12%"; small values keep a decimal ("0.4%"); zero is "0%". */
@@ -113,12 +123,12 @@ export function fmtPct(fraction: number): string {
 
 /** A plain number with at most `digits` decimals, trailing zeros dropped: 1.50 -> "1.5" (Turkish "1,5"). */
 export function fmtNum(n: number, digits = 1): string {
-  return dec(trim(n, digits), isTr());
+  return dec(trim(n, digits), nf());
 }
 
 /** A number with exactly `digits` decimals: 82 -> "82.0" (Turkish "82,0"). */
 export function fmtFixed(n: number, digits = 1): string {
-  return dec(n.toFixed(digits), isTr());
+  return dec(n.toFixed(digits), nf());
 }
 
 /**
@@ -128,35 +138,37 @@ export function fmtFixed(n: number, digits = 1): string {
  */
 export function fmtAmount(n: number, decimals = 1): string {
   const s = formatAmount(n, decimals);
-  if (!isTr()) return s;
+  const f = nf();
+  if (f.decimal === '.' && !f.unitSpace && f.units.K === 'K') return s;
   let i = s.length;
   while (i > 0) {
     const c = s.charCodeAt(i - 1);
     if (c < 65 || c > 122 || (c > 90 && c < 97)) break; // stop at the first non-letter from the end
     i--;
   }
-  if (i === s.length || s.indexOf('e') > 0) return dec(s, true);
-  const unit = s.slice(i);
-  return `${dec(s.slice(0, i), true)}${NBSP}${TR_UNIT[unit] ?? unit}`;
+  if (i === s.length || s.indexOf('e') > 0) return dec(s, f);
+  return withUnit(dec(s.slice(0, i), f), s.slice(i), f);
 }
 
-/** A duration as "3h 12m", "4m 05s", "12s" (Turkish "3 sa 12 dk", "4 dk 05 sn", "12 sn", "2 gün 4 sa"). */
+/** A duration as "3h 12m", "4m 05s", "12s" (the locale's duration units if it has any; Turkish "3 sa 12 dk", "4 dk 05 sn", "12 sn", "2 gün 4 sa"). */
 export function fmtDuration(ms: number): string {
-  if (!isTr()) return formatDuration(ms);
+  const u = nf().duration;
+  if (!u) return formatDuration(ms);
   const s = Math.max(0, Math.floor(Number.isFinite(ms) ? ms / 1000 : 0));
   const d = Math.floor(s / 86400);
   const h = Math.floor((s % 86400) / 3600);
   const m = Math.floor((s % 3600) / 60);
   const sec = s % 60;
-  if (d > 0) return h > 0 ? `${d}${NBSP}gün ${h}${NBSP}sa` : `${d}${NBSP}gün`;
-  if (h > 0) return m > 0 ? `${h}${NBSP}sa ${m}${NBSP}dk` : `${h}${NBSP}sa`;
-  if (m > 0) return `${m}${NBSP}dk ${String(sec).padStart(2, '0')}${NBSP}sn`;
-  return `${sec}${NBSP}sn`;
+  if (d > 0) return h > 0 ? `${d}${NBSP}${u.d} ${h}${NBSP}${u.h}` : `${d}${NBSP}${u.d}`;
+  if (h > 0) return m > 0 ? `${h}${NBSP}${u.h} ${m}${NBSP}${u.m}` : `${h}${NBSP}${u.h}`;
+  if (m > 0) return `${m}${NBSP}${u.m} ${String(sec).padStart(2, '0')}${NBSP}${u.s}`;
+  return `${sec}${NBSP}${u.s}`;
 }
 
-/** Hours with one decimal: 0.5 -> "0.5 h" (Turkish "0,5 sa"). */
+/** Hours with one decimal: 0.5 -> "0.5 h" (Turkish "0,5 sa"; a comma locale without duration units "0,5 h"). */
 export function fmtHours(hours: number): string {
-  return isTr() ? `${fmtNum(hours)}${NBSP}sa` : `${fmtNum(hours)} h`;
+  const u = nf().duration;
+  return u ? `${fmtNum(hours)}${NBSP}${u.h}` : `${fmtNum(hours)} h`;
 }
 
 /** Tick 0 is day 1. */
