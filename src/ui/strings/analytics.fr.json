@@ -1,1 +1,27 @@
-{}
+{
+  "ui.analytics.title": "Statistiques",
+  "ui.analytics.hide": "Masquer",
+  "ui.analytics.show": "Afficher",
+  "ui.analytics.copy": "Copier le journal",
+  "ui.analytics.share": "Partager le journal",
+  "ui.analytics.copied": "Copié",
+  "ui.analytics.copyFailed": "Échec de la copie",
+  "ui.analytics.loading": "Chargement de l’installation…",
+  "ui.analytics.install": "installation {id} · jour J{day}",
+  "ui.analytics.sessions": "sessions aujourd’hui {today} · total {total} · par jour actif {perDay}",
+  "ui.analytics.length": "session en cours {now} · moyenne {avg}",
+  "ui.analytics.returned": "retour J1 {d1} · J7 {d7} · J30 {d30}",
+  "ui.analytics.yes": "oui",
+  "ui.analytics.no": "non",
+  "ui.analytics.ahead": "-",
+  "ui.analytics.stored": "{count} événements stockés · {writes} écritures · {errors} erreurs",
+  "ui.analytics.funnel": "Première partie",
+  "ui.analytics.funnel.app_open": "ouverture de l’appli",
+  "ui.analytics.funnel.tutorial_start": "tutoriel étape 1",
+  "ui.analytics.funnel.tutorial_complete": "tutoriel fini",
+  "ui.analytics.funnel.run_start": "début de partie",
+  "ui.analytics.funnel.run_end": "fin de partie",
+  "ui.analytics.notYet": "pas encore",
+  "ui.analytics.last": "{count} derniers événements",
+  "ui.analytics.none": "Aucun événement pour l’instant"
+}

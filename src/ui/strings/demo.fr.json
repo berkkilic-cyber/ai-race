@@ -1,1 +1,17 @@
-{}
+{
+  "ui.demo.badge": "Démo gratuite",
+  "ui.demo.cta": "Rejoindre la liste",
+  "ui.demo.ctaSub": "Un seul e-mail à la sortie du jeu complet",
+  "ui.demo.locked.short": "Jeu complet",
+  "ui.demo.locked.difficulty": "Dans le jeu complet. La démo a les deux premiers niveaux.",
+  "ui.demo.locked.runLength": "Dans le jeu complet. La démo a le Sprint.",
+  "ui.demo.gate.title": "Dans le jeu complet",
+  "ui.demo.gate.body.difficulty": "Les deux niveaux les plus durs t’attendent dans le jeu complet, avec des rivaux qui lisent les mêmes papiers que toi. La démo a les deux premiers.",
+  "ui.demo.gate.body.runLength": "La partie longue est dans le jeu complet : plus d’événements, plus de place pour un plan, plus de temps pour le regretter. La démo a le Sprint, la même histoire en accéléré.",
+  "ui.demo.gate.body.garageStage": "L’étape suivante, {stage}, est dans le jeu complet. Dans la démo, ton labo ne bouge pas, ce que le propriétaire apprécie.",
+  "ui.demo.gate.foot": "Un seul e-mail à la sortie du jeu. Pas de newsletter sur les synergies.",
+  "ui.demo.gate.close": "Continuer la démo",
+  "ui.demo.stage.locked": "Dans le jeu complet · touche pour la liste",
+  "ui.demo.rotate.title": "Tourne ton téléphone",
+  "ui.demo.rotate.body": "La carte du monde est large. Le jeu aussi."
+}
