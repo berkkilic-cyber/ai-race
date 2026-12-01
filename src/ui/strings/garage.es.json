@@ -134,6 +134,8 @@
   "ui.ads.placement.incidentFix": "Arreglar ya",
   "ui.ads.placement.crate": "Caja extra",
   "ui.ads.placement.prestigeBonus": "Lanza con +{pct} de Hype",
+  "ui.ads.privacy.label": "Privacidad de anuncios",
+  "ui.ads.privacy.change": "Cambiar",
   "ui.ads.placement.bonusMultiply": "Mira y hazlo ×{mult}",
   "ui.ads.placement.bonusBig": "Mira: extra grande",
   "ui.ads.reward.offlineDouble": "+{amount} tokens",

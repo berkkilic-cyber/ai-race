@@ -18,7 +18,8 @@
       "bundleIdentifier": "com.bullgrinder.airace",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
-      }
+      },
+      "buildNumber": "2"
     },
     "android": {
       "package": "com.bullgrinder.airace",

@@ -69,6 +69,15 @@ function locale(): string {
 
 const isJest = typeof process !== 'undefined' && process.env?.JEST_WORKER_ID !== undefined;
 const isDev = typeof __DEV__ !== 'undefined' && __DEV__;
+/** A browser driven by a script (our own screen checks, crawlers): never counted as a player. */
+function isAutomated(): boolean {
+  try {
+    return (globalThis as { navigator?: { webdriver?: boolean } }).navigator?.webdriver === true;
+  } catch {
+    return false;
+  }
+}
+
 const devBuild = typeof __DEV__ !== 'undefined' && __DEV__ && !(typeof process !== 'undefined' && process.env?.JEST_WORKER_ID);
 
 export interface InstallOptions {
@@ -91,7 +100,7 @@ export function installAnalytics(opts: InstallOptions = {}): AnalyticsRuntime {
   const memory = createMemoryProvider(200);
   const providers: AnalyticsProvider[] = [buffer, memory];
   if (opts.console ?? devBuild) providers.push(createConsoleProvider());
-  if (opts.vendor ?? (POSTHOG_KEY !== '' && !isDev && !isJest)) {
+  if (opts.vendor ?? (POSTHOG_KEY !== '' && !isDev && !isJest && !isAutomated())) {
     providers.push(createPosthogProvider({ apiKey: POSTHOG_KEY, host: POSTHOG_HOST, send: postJson, common: { env: liveAds() ? 'store' : 'test' } }));
   }
   const provider = combineProviders(...providers);

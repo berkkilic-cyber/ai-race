@@ -134,6 +134,8 @@
   "ui.ads.placement.incidentFix": "Fix now",
   "ui.ads.placement.crate": "Bonus crate",
   "ui.ads.placement.prestigeBonus": "Ship with +{pct} Hype",
+  "ui.ads.privacy.label": "Ad privacy choices",
+  "ui.ads.privacy.change": "Change",
   "ui.ads.placement.bonusMultiply": "Watch to make it ×{mult}",
   "ui.ads.placement.bonusBig": "Watch for a big bonus",
   "ui.ads.reward.offlineDouble": "+{amount} tokens",

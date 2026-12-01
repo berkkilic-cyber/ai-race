@@ -5,10 +5,11 @@ import { Platform } from 'react-native';
  * the native project); the rewarded unit ids are used here. Ids are not secrets: they ship
  * inside every app that shows ads.
  *
- * Live ads are served only by a store build (EXPO_PUBLIC_ADS_LIVE=1, set by the production
- * profile in eas.json). Development and preview builds use Google's public sample units,
- * which only ever serve test ads, so nobody on the team can tap a live ad by accident
- * (AdMob suspends accounts for that).
+ * Live ads are served by every release build (an Xcode archive or `eas build --profile
+ * production`). Test ads (Google's public sample units) are served in development, and in a
+ * release build made with EXPO_PUBLIC_ADS_TEST=1 (the preview and testflight profiles in
+ * eas.json), so a tester's build can be tapped freely. Tapping live ads in your own app can
+ * get an AdMob account suspended: register your own phone as a test device in AdMob.
  */
 export const ADMOB_IDS = {
   ios: { rewarded: 'ca-app-pub-2761229802602660/2249871659' },
@@ -25,9 +26,9 @@ export const SAMPLE_UNITS = {
 /** Google's sample publisher id: anything under it is a test ad. */
 export const SAMPLE_PUBLISHER = 'ca-app-pub-3940256099942544';
 
-/** True only in a store build. */
+/** True in a release build, unless it was built as a test build (EXPO_PUBLIC_ADS_TEST=1). */
 export function liveAds(): boolean {
-  return !__DEV__ && process.env.EXPO_PUBLIC_ADS_LIVE === '1';
+  return !__DEV__ && process.env.EXPO_PUBLIC_ADS_TEST !== '1';
 }
 
 export function rewardedUnitId(os: string = Platform.OS, live: boolean = liveAds()): string {

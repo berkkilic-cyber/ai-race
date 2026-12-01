@@ -134,6 +134,8 @@
   "ui.ads.placement.incidentFix": "Réparer",
   "ui.ads.placement.crate": "Coffre bonus",
   "ui.ads.placement.prestigeBonus": "Sortir avec +{pct} de Hype",
+  "ui.ads.privacy.label": "Confidentialité des pubs",
+  "ui.ads.privacy.change": "Modifier",
   "ui.ads.placement.bonusMultiply": "Regarder pour ×{mult}",
   "ui.ads.placement.bonusBig": "Gros bonus à la clé",
   "ui.ads.reward.offlineDouble": "+{amount} tokens",

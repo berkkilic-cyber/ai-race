@@ -134,6 +134,8 @@
   "ui.ads.placement.incidentFix": "Consertar já",
   "ui.ads.placement.crate": "Caixa bônus",
   "ui.ads.placement.prestigeBonus": "Lançar com +{pct} de Hype",
+  "ui.ads.privacy.label": "Privacidade dos anúncios",
+  "ui.ads.privacy.change": "Alterar",
   "ui.ads.placement.bonusMultiply": "Assista: ×{mult}",
   "ui.ads.placement.bonusBig": "Assista: bônus grande",
   "ui.ads.reward.offlineDouble": "+{amount} tokens",

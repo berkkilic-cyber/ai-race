@@ -134,6 +134,8 @@
   "ui.ads.placement.incidentFix": "Hemen onar",
   "ui.ads.placement.crate": "Bonus sandık",
   "ui.ads.placement.prestigeBonus": "+{pct} Hype ile yayınla",
+  "ui.ads.privacy.label": "Reklam gizlilik tercihleri",
+  "ui.ads.privacy.change": "Değiştir",
   "ui.ads.placement.bonusMultiply": "İzle, ×{mult} yap",
   "ui.ads.placement.bonusBig": "İzle, büyük bonus al",
   "ui.ads.reward.offlineDouble": "+{amount} token",

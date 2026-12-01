@@ -19,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      # Updates on the preview channel go to test builds: keep them on test ads.
+      EXPO_PUBLIC_ADS_TEST: '1'
     steps:
       - name: Check for the Expo token
         id: token

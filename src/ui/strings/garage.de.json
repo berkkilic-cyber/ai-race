@@ -134,6 +134,8 @@
   "ui.ads.placement.incidentFix": "Sofort reparieren",
   "ui.ads.placement.crate": "Bonuskiste",
   "ui.ads.placement.prestigeBonus": "Release mit +{pct} Hype",
+  "ui.ads.privacy.label": "Werbe-Datenschutz",
+  "ui.ads.privacy.change": "Ändern",
   "ui.ads.placement.bonusMultiply": "Ansehen für ×{mult}",
   "ui.ads.placement.bonusBig": "Großer Bonus",
   "ui.ads.reward.offlineDouble": "+{amount} Token",

@@ -59,7 +59,7 @@ Genre words only, none repeated from the name: Apple indexes the name, the subti
 > Every lab, model and person in the game is invented. The headlines will feel familiar. Nobody real is harmed, insulted or named. The disasters are cartoonish; the lawyers are imaginary.
 >
 > • Plays offline. No account needed.
-> • English and Turkish.
+> • English, Turkish, Spanish, Portuguese, German and French.
 > • Made by one person directing a team of AI agents, which seemed appropriate.
 
 (about 1,800 characters)
@@ -113,7 +113,7 @@ Turkish follows docs/GLOSSARY.tr.md (Hype, AGI and lab stay; Cash = Nakit; the p
 > Oyundaki bütün lab'lar, modeller ve kişiler hayalidir. Manşetler tanıdık gelecek. Gerçek kimse incinmez, aşağılanmaz ya da adıyla anılmaz. Felaketler çizgi film gibi; avukatlar hayali.
 >
 > • Çevrimdışı oynanır. Hesap gerekmez.
-> • İngilizce ve Türkçe.
+> • İngilizce, Türkçe, İspanyolca, Portekizce, Almanca ve Fransızca.
 > • Bir yapay zekâ ajanları ekibini yöneten tek bir kişi tarafından yapıldı; konuya uygun düştü.
 
 **Keywords** (100 bytes: Turkish letters count double)

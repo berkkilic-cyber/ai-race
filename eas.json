@@ -7,30 +7,40 @@
       "developmentClient": true,
       "distribution": "internal",
       "channel": "development",
-      "environment": "development"
+      "environment": "development",
+      "env": {
+        "EXPO_PUBLIC_ADS_TEST": "1"
+      }
     },
     "preview": {
       "distribution": "internal",
       "channel": "preview",
-      "environment": "preview"
+      "environment": "preview",
+      "env": {
+        "EXPO_PUBLIC_ADS_TEST": "1"
+      }
     },
     "production": {
       "autoIncrement": true,
       "channel": "production",
-      "environment": "production",
-      "env": {
-        "EXPO_PUBLIC_ADS_LIVE": "1"
-      }
+      "environment": "production"
     },
     "testflight": {
       "extends": "production",
       "channel": "preview",
       "env": {
-        "EXPO_PUBLIC_ADS_LIVE": "0"
+        "EXPO_PUBLIC_ADS_TEST": "1"
       }
     }
   },
   "submit": {
-    "production": {}
+    "production": {
+      "ios": {
+        "ascAppId": "6841476473"
+      }
+    },
+    "testflight": {
+      "extends": "production"
+    }
   }
 }

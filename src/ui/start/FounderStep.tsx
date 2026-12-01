@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import type { FounderDef } from '@/engine';
 
@@ -38,6 +38,22 @@ const TONE = { good: colors.good, bad: colors.bad, neutral: colors.text } as con
 
 /** Step 2: the founders as selectable cards with their perks. */
 export function FounderStep({ founders, selected, onSelect, wide, difficulties = [], difficulty, onDifficulty, runLengths = [], runLength, onRunLength, starts, extra, frameColor }: FounderStepProps) {
+  const details = (f: FounderDef, isWide: boolean) => (
+    <>
+      {/* Wide: two lines of story at most, so the perk lines (the part that matters) stay in view. */}
+      <Text style={[styles.desc, isWide && styles.descWide]} numberOfLines={isWide ? 2 : undefined}>
+        {t(f.descKey)}
+      </Text>
+      <View style={[styles.perks, isWide && styles.perksWide]}>
+        {founderPerkLines(f, starts?.[f.id]).map((line) => (
+          <View key={line.text} style={styles.perk}>
+            <View style={[styles.bullet, { backgroundColor: line.tone === 'neutral' ? colors.dim : TONE[line.tone] }]} />
+            <Text style={[styles.perkText, { color: TONE[line.tone] }]}>{line.text}</Text>
+          </View>
+        ))}
+      </View>
+    </>
+  );
   return (
     <View style={[styles.wrap, wide && styles.wrapWide]}>
       <View style={[styles.head, wide && styles.headWide]}>
@@ -71,15 +87,15 @@ export function FounderStep({ founders, selected, onSelect, wide, difficulties =
                 <Text style={styles.name}>{t(f.nameKey)}</Text>
                 <View style={[styles.radio, on && styles.radioOn]}>{on ? <View style={styles.radioDot} /> : null}</View>
               </View>
-              <Text style={[styles.desc, wide && styles.descWide]}>{t(f.descKey)}</Text>
-              <View style={[styles.perks, wide && styles.perksWide]}>
-                {founderPerkLines(f, starts?.[f.id]).map((line) => (
-                  <View key={line.text} style={styles.perk}>
-                    <View style={[styles.bullet, { backgroundColor: line.tone === 'neutral' ? colors.dim : TONE[line.tone] }]} />
-                    <Text style={[styles.perkText, { color: TONE[line.tone] }]}>{line.text}</Text>
-                  </View>
-                ))}
-              </View>
+              {/* Wide (landscape phone): the card has a fixed height, so the text scrolls inside it
+                  instead of spilling out under the card when a founder has many perk lines. */}
+              {wide ? (
+                <ScrollView style={styles.cardScroll} contentContainerStyle={styles.cardScrollContent} showsVerticalScrollIndicator={false} nestedScrollEnabled>
+                  {details(f, true)}
+                </ScrollView>
+              ) : (
+                details(f, false)
+              )}
             </Pressable>
           );
         })}
@@ -101,7 +117,9 @@ const styles = StyleSheet.create({
   list: { gap: spacing.m },
   listWide: { flex: 1, flexDirection: 'row' },
   card: { backgroundColor: colors.surface, borderRadius: radius.l, borderWidth: 2, borderColor: colors.border, padding: spacing.l, gap: spacing.s },
-  cardWide: { flex: 1, padding: spacing.m, paddingVertical: spacing.s, gap: spacing.xs },
+  cardWide: { flex: 1, padding: spacing.m, paddingVertical: spacing.s, gap: spacing.xs, overflow: 'hidden' },
+  cardScroll: { flex: 1, minHeight: 0 },
+  cardScrollContent: { gap: spacing.xs },
   cardOn: { borderColor: colors.player, backgroundColor: colors.raised },
   pressed: { opacity: 0.85 },
   cardHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.s },

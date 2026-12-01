@@ -6,6 +6,7 @@ import { createAdmobProvider, type AdmobLib } from './admobProvider';
 import { rewardedUnitId, usingSampleIds } from './admobIds';
 import { setAdProvider } from './ads';
 import { loadAtt, loadGma, type Gma } from './gma';
+import { setPrivacyOptions } from './privacyOptions';
 import type { AdProvider } from './types';
 
 /** A provider that never has an ad: what a shipped build uses until AdMob is ready. */
@@ -66,7 +67,8 @@ export function installAds(): void {
       }
     }
     try {
-      await gma.AdsConsent.gatherConsent();
+      const consent = await gma.AdsConsent.gatherConsent();
+      if (String(consent.privacyOptionsRequirementStatus) === 'REQUIRED') setPrivacyOptions(() => gma.AdsConsent.showPrivacyOptionsForm());
     } catch (e) {
       logLifecycle('ads: consent step failed', { error: String(e) });
     }

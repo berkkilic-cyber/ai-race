@@ -20,6 +20,7 @@ import { useInsets } from '../hooks/useInsets';
 import { layoutModeFor, useLayoutMode } from '../hooks/useLayoutMode';
 import { Icon } from '../icons';
 import { labName, t } from '../i18n';
+import { PrivacyRow } from '../ads/PrivacyRow';
 import { LanguageRow } from '../locale';
 import { Text } from '../locale/Text';
 import { useGameStore, type Speed } from '../store/game';
@@ -106,7 +107,7 @@ export function RunMenuButton({ placement }: RunMenuButtonProps) {
  * element per row, e.g. `[<SoundRow key="sound" />, <LanguageRow key="lang" />]`. The section
  * (with its "Settings" heading) shows only when the list is not empty.
  */
-const SETTINGS_ROWS: ReactNode[] = [<SoundSettingsRows key="sound" />, <LanguageRow key="lang" />];
+const SETTINGS_ROWS: ReactNode[] = [<SoundSettingsRows key="sound" />, <LanguageRow key="lang" />, <PrivacyRow key="privacy" />];
 
 function SettingsSlot() {
   if (SETTINGS_ROWS.length === 0) return <View testID="run-menu-settings-slot" />;
