@@ -1,1 +1,27 @@
-{}
+{
+  "ui.analytics.title": "Analítica",
+  "ui.analytics.hide": "Ocultar",
+  "ui.analytics.show": "Mostrar",
+  "ui.analytics.copy": "Copiar registro",
+  "ui.analytics.share": "Compartir registro",
+  "ui.analytics.copied": "Copiado",
+  "ui.analytics.copyFailed": "No se pudo copiar",
+  "ui.analytics.loading": "Cargando registro de instalación…",
+  "ui.analytics.install": "instalación {id} · día D{day}",
+  "ui.analytics.sessions": "sesiones hoy {today} · total {total} · por día activo {perDay}",
+  "ui.analytics.length": "sesión actual {now} · media {avg}",
+  "ui.analytics.returned": "volvió D1 {d1} · D7 {d7} · D30 {d30}",
+  "ui.analytics.yes": "sí",
+  "ui.analytics.no": "no",
+  "ui.analytics.ahead": "-",
+  "ui.analytics.stored": "guardados: {count} eventos · {writes} escrituras · {errors} errores",
+  "ui.analytics.funnel": "Primera partida",
+  "ui.analytics.funnel.app_open": "app abierta",
+  "ui.analytics.funnel.tutorial_start": "tutorial paso 1",
+  "ui.analytics.funnel.tutorial_complete": "tutorial hecho",
+  "ui.analytics.funnel.run_start": "inicio de partida",
+  "ui.analytics.funnel.run_end": "fin de partida",
+  "ui.analytics.notYet": "aún no",
+  "ui.analytics.last": "Últimos eventos: {count}",
+  "ui.analytics.none": "Aún no hay eventos"
+}

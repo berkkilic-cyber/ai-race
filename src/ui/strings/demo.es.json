@@ -1,1 +1,17 @@
-{}
+{
+  "ui.demo.badge": "Demo gratis",
+  "ui.demo.cta": "Únete a la lista",
+  "ui.demo.ctaSub": "Un solo email cuando salga el juego completo",
+  "ui.demo.locked.short": "Juego completo",
+  "ui.demo.locked.difficulty": "En el juego completo. La demo trae los dos primeros niveles.",
+  "ui.demo.locked.runLength": "En el juego completo. La demo trae la Exprés.",
+  "ui.demo.gate.title": "En el juego completo",
+  "ui.demo.gate.body.difficulty": "Los dos niveles más duros esperan en el juego completo, con rivales que leen los mismos papers que tú. La demo trae los dos primeros.",
+  "ui.demo.gate.body.runLength": "La partida larga está en el juego completo: más eventos, más margen para un plan, más tiempo para arrepentirte. La demo trae la Exprés: la misma historia, a toda velocidad.",
+  "ui.demo.gate.body.garageStage": "La siguiente etapa, {stage}, está en el juego completo. En la demo tu lab no se muda, y el casero lo agradece.",
+  "ui.demo.gate.foot": "Un solo email cuando salga. Nada de newsletters sobre sinergias.",
+  "ui.demo.gate.close": "Seguir con la demo",
+  "ui.demo.stage.locked": "En el juego completo · toca para la lista",
+  "ui.demo.rotate.title": "Gira el teléfono",
+  "ui.demo.rotate.body": "El mapa del mundo es ancho. El juego también."
+}
