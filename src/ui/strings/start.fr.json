@@ -65,7 +65,7 @@
   "ui.start.read.tail.lax": "les régulateurs sont conciliants",
   "ui.start.read.tail.cheapPower": "l’énergie est bon marché",
   "ui.start.read.tail.pricyPower": "l’énergie est chère",
-  "ui.start.read.and": "{lead}, et {tail}.",
+  "ui.start.read.and": "{lead} et {tail}.",
   "ui.start.read.but": "{lead}, mais {tail}.",
   "ui.start.read.only": "{lead}.",
   "ui.start.foundLab": "Fonder le labo",

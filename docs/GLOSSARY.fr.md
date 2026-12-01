@@ -194,7 +194,7 @@ The level cards show about nine capitals beside the multiplier; names are at mos
 | Sandbox | Touriste | The French game word for the gentlest mode ("mode touriste"); "Bac à sable" is 11 capitals |
 | Frontier | Frontière | As in "modèles de frontière", the term French AI writing uses |
 | Arms Race | Escalade | "Course aux armements" does not fit; "escalade" is the word for an arms race heating up |
-| Hard Takeoff | Cauchemar | The French game word for the hardest mode ("mode cauchemar"); "Décollage brutal" does not fit |
+| Hard Takeoff | Enfer | The French game word for the hardest mode ("mode enfer"); "Cauchemar" (9 capitals) was clipped on the card beside "Score ×1,75", "Décollage brutal" does not fit |
 | Difficulty | Difficulté | |
 | Sprint (run length) | Sprint | Same in French |
 | Full run (run length) | Complète | "Partie complète" in running text |
@@ -208,9 +208,9 @@ The level cards show about nine capitals beside the multiplier; names are at mos
 | Modes | Modes | |
 | tokens | tokens | Kept, masculine, as French AI people say it ("jeton" only in jokes) |
 | Tap | Toucher | Imperative "Touche" |
-| Build (tab) | Bâtir | Five letters for the tab; "Construire" in running text |
-| Upgrades | Améliorations | "Amélios" never; the tab reads "Bonus" if too tight (see screenshots) |
-| Ship (a model) | Sortir / mettre en prod | Tab "Sortie"; "Ship it!" = "En prod !"; running text "sortir un modèle" |
+| Build (tab) | Bâtir | Five letters for the tab; "Construire" in running text. The Garage tabs are verbs: Bâtir / Améliorer / Labo / Sortir |
+| Upgrades | Améliorations | The tab reads "Améliorer": "Améliorations" pushed "Sortir" off the 667-wide screen |
+| Ship (a model) | Sortir / mettre en prod | Tab "Sortir"; "Ship it!" = "En prod !"; running text "sortir un modèle" |
 | Generation / next model | Génération / modèle suivant | |
 | Lab Rep | Cote | "la cote du labo": four letters, the French word for standing |
 | Perk | Atout | |

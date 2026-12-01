@@ -23,7 +23,7 @@
   "ui.meta.sheet.looks": "Déco seulement",
   "ui.meta.sheet.garage": "Ouvrir le Garage",
   "ui.meta.sheet.done": "OK",
-  "ui.meta.end.reward": "Garage : +{rep} de Cote · plans ×{mult} pendant {minutes} min",
+  "ui.meta.end.reward": "Garage : +{rep} Cote · plans ×{mult} ({minutes} min)",
   "ui.meta.end.repeat": "Monde déjà joué : gain réduit",
   "ui.meta.end.none": "Garage : plus rien à tirer de ce monde",
   "ui.meta.end.garage": "Garage",
