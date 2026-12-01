@@ -135,13 +135,45 @@ describe('format in es', () => {
 describe('format in fr', () => {
   beforeEach(() => setCurrentLocale('fr'));
 
-  it('as es / pt / de, but thousands grouped with a no-break space', () => {
+  it('cash: decimal comma, k / M / Md / Bn after a no-break space (10^9 is "milliard"), dollar sign after', () => {
+    expect(fmtCash(850)).toBe(`850${_}M${_}$`);
+    expect(fmtCash(1200)).toBe(`1,2${_}Md${_}$`);
+    expect(fmtCash(2.5e6)).toBe(`2,5${_}Bn${_}$`);
+    expect(fmtCash(0.04)).toBe(`0,04${_}M${_}$`);
+    expect(fmtCash(-40)).toBe(`-40${_}M${_}$`);
+  });
+
+  it('compact numbers and users', () => {
+    expect(fmtCompact(950)).toBe('950');
+    expect(fmtCompact(1234)).toBe(`1,2${_}k`);
+    expect(fmtCompact(3.4e6)).toBe(`3,4${_}M`);
+    expect(fmtCompact(3.45)).toBe('3,5');
+    expect(fmtUsers(1400)).toBe(`1,4${_}Md`);
+  });
+
+  it('thousands with a no-break space, percent after a no-break space (43 %)', () => {
     expect(fmtInt(1234567)).toBe(`1${_}234${_}567`);
     expect(fmtInt(999)).toBe('999');
-    expect(fmtCash(1200)).toBe(`1,2${_}B${_}$`);
-    expect(fmtCompact(1234)).toBe(`1,2${_}K`);
-    expect(fmtPct(0.43)).toBe('43%');
+    expect(fmtPct(0.43)).toBe(`43${_}%`);
+    expect(fmtPct(0.004)).toBe(`0,4${_}%`);
+    expect(fmtPct(-0.05)).toBe(`-5${_}%`);
+    expect(pctText('12.5')).toBe(`12,5${_}%`);
+  });
+
+  it('decimals, hours, durations (SI symbols, j for jour) and idle amounts', () => {
     expect(fmtNum(1.5)).toBe('1,5');
+    expect(fmtFixed(82, 1)).toBe('82,0');
+    expect(fmtHours(0.5)).toBe(`0,5${_}h`);
+    expect(fmtDuration(245_000)).toBe(`4${_}min 05${_}s`);
+    expect(fmtDuration(3 * 3600_000 + 12 * 60_000)).toBe(`3${_}h 12${_}min`);
+    expect(fmtDuration(2 * 86400_000 + 4 * 3600_000)).toBe(`2${_}j 4${_}h`);
+    expect(fmtDuration(12_000)).toBe(`12${_}s`);
+    expect(fmtAmount(2.5)).toBe('2,5');
+    expect(fmtAmount(12345)).toBe(`12,3${_}k`);
+    expect(fmtAmount(4.2e9)).toBe(`4,2${_}Md`);
+    expect(fmtAmount(7e12)).toBe(`7${_}Bn`);
+    expect(fmtAmount(1.5e15)).toBe(`1,5${_}Qa`);
+    expect(fmtAmount(1.23e72)).toBe('1,23e72');
   });
 });
 
