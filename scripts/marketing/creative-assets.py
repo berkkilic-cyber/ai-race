@@ -1,5 +1,5 @@
 """App Store creative assets (new in App Store Connect, October 2026): the product page
-header (3840x1646) and the search results image (3840x2560). Both optional. Opaque JPEGs.
+header (3840x1646) and the search results image (3840x2560). Both optional. Opaque PNGs (no alpha).
 
 Run: python3 scripts/marketing/creative-assets.py   (needs Pillow)
 Everything that matters sits inside the centred safe area (header 1646x661, search
@@ -75,9 +75,9 @@ def build(w, h, safe_w, safe_h, name, focus_y):
     d.text((tx, gy), tag, font=tag_font, fill=GREEN)
     os.makedirs(OUT, exist_ok=True)
     path = os.path.join(OUT, name)
-    im.convert('RGB').save(path, quality=92)
+    im.convert('RGB').save(path, optimize=True)  # PNG: App Store Connect refused the JPEG upload
     assert total <= safe_w + 1 and icon_size <= safe_h
     print(name, im.size, 'content', int(total), 'x', icon_size, 'inside safe', safe_w, 'x', safe_h)
 
-build(3840, 1646, 1646, 661, 'header-3840x1646.jpg', 0.42)
-build(3840, 2560, 2168, 1030, 'search-3840x2560.jpg', 0.5)
+build(3840, 1646, 1646, 661, 'header-3840x1646.png', 0.42)
+build(3840, 2560, 2168, 1030, 'search-3840x2560.png', 0.5)
