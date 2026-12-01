@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benchmaxxing: Reddit post kit</title>
+<style>
+  :root { --bg:#0b1620; --panel:#132432; --raised:#1a3042; --line:#27445a; --text:#e8eef2; --dim:#9fb0bc; --amber:#ffa726; --green:#45ff5c; --red:#ff6b6b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 28px 18px 80px; }
+  h1 { font-size: 28px; margin: 0 0 6px; }
+  h2 { font-size: 20px; margin: 40px 0 10px; color: var(--amber); }
+  h3 { font-size: 17px; margin: 0 0 4px; }
+  p { margin: 8px 0; }
+  .dim { color: var(--dim); }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 14px 0; }
+  .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  label { display:block; font-size: 13px; color: var(--dim); margin-bottom: 4px; }
+  input { width:100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; }
+  input:focus { outline: 2px solid var(--green); outline-offset: 1px; }
+  .post { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 16px 0; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin: 8px 0 12px; }
+  .tag { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: var(--raised); border: 1px solid var(--line); color: var(--dim); }
+  .tag.when { color: var(--amber); border-color: #6b4a14; }
+  .block { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin: 8px 0; }
+  .block .head { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:6px; }
+  .block .kind { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
+  .text { white-space: pre-wrap; word-wrap: break-word; font: 15px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin:0; }
+  .ph { color: var(--amber); }
+  button.copy { flex: none; cursor:pointer; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--green); background: transparent; color: var(--green); font: 600 13px/1 inherit; min-width: 84px; }
+  button.copy:hover { background: rgba(69,255,92,.12); }
+  button.copy.done { background: var(--green); color: #06210b; }
+  .why { font-size: 14px; color: var(--dim); margin-top: 8px; }
+  ul { margin: 8px 0; padding-left: 22px; } li { margin: 5px 0; }
+  .warn { border-color: #6b2a2a; } .warn h3 { color: var(--red); }
+  a { color: var(--green); }
+  nav { display:flex; flex-wrap:wrap; gap:8px; margin: 14px 0 0; }
+  nav a { font-size: 13px; text-decoration:none; padding: 5px 10px; border:1px solid var(--line); border-radius: 999px; color: var(--text); background: var(--panel); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Benchmaxxing: Reddit post kit</h1>
+  <p class="dim">Eleven posts you can copy. Fill in your links once and every post updates. Anything still in <span class="ph">[amber brackets]</span> is yours to fill in before posting.</p>
+
+  <div class="panel">
+    <div class="fields">
+      <div><label for="f-app">App Store link</label><input id="f-app" data-key="APP_LINK" placeholder="https://apps.apple.com/app/…" autocomplete="off"></div>
+      <div><label for="f-demo">Browser demo link (itch.io)</label><input id="f-demo" data-key="DEMO_LINK" placeholder="https://….itch.io/benchmaxxing" autocomplete="off"></div>
+      <div><label for="f-days">Days it took to build</label><input id="f-days" data-key="DAYS" value="12" autocomplete="off"></div>
+    </div>
+    <p class="why">The game's first commit was on 20 November 2026 and it reached TestFlight on 1 December, so "12 days" is true today. Change the number if you post later and kept building.</p>
+  </div>
+
+  <nav id="toc"></nav>
+
+  <h2>Before you post</h2>
+  <div class="panel">
+    <ul>
+      <li><strong>Read the subreddit's rules first.</strong> Many limit self-promotion, require a flair, or only allow it on set days. The subreddits named on each post are suggestions: I have not checked their current rules, or that every one of them is still active. A removed post is a wasted first impression.</li>
+      <li><strong>Lead with the thing, not the ask.</strong> A video or GIF of the game in the post beats a link. Put the link in the body or the first comment, depending on the subreddit's rules.</li>
+      <li><strong>Answer every comment for the first two hours.</strong> Early replies are what keep a post visible. Thank people for harsh feedback and say what you'll change.</li>
+      <li><strong>One subreddit at a time, a day or two apart.</strong> The same post in six places at once looks like spam and gets removed.</li>
+      <li><strong>Stay with the facts.</strong> Every claim in these posts is true as written. If you edit one, keep it true: Reddit checks, and one caught exaggeration sinks the thread.</li>
+    </ul>
+  </div>
+  <div class="panel warn">
+    <h3>Two things that get accounts banned</h3>
+    <ul>
+      <li>Asking for upvotes, anywhere, including friends and group chats. Reddit treats it as vote manipulation.</li>
+      <li>Posting or commenting about your own game from a second account, or having friends pose as strangers.</li>
+    </ul>
+  </div>
+
+  <h2>The posts</h2>
+  <div id="posts"></div>
+
+  <h2>First comment, for any post</h2>
+  <div id="extras"></div>
+</main>
+
+<script>
+const POSTS = [
+  {
+    id: 'roast', name: 'Roast my game',
+    subs: ['r/DestroyMyGame', 'r/IndieDev', 'r/playmygame'], when: 'Any time. Needs a 30 to 60 second gameplay video.',
+    title: 'I built this in [DAYS] days with AI agents. Destroy it.',
+    body: `It's called Benchmaxxing. You run a fictional AI lab and race four rival labs to AGI on a world map, with an idle clicker mode on the side.
+
+I directed AI agents to write it; I didn't write the code by hand. That means I have no idea which parts are bad in ways a real game developer would spot in ten seconds.
+
+So: what's ugly, what's confusing, what made you want to close it? I'll reply to everything and post what I changed.
+
+Free, no account: [APP_LINK]
+Plays in a browser too: [DEMO_LINK]`,
+    why: 'Inviting criticism lowers people\'s guard and gives them an easy way to take part. Posting what you changed afterwards earns a second post.'
+  },
+  {
+    id: 'agents', name: 'How it was built',
+    subs: ['r/ClaudeAI', 'r/SideProject', 'r/vibecoding'], when: 'Launch week. Text post, with two or three screenshots.',
+    title: 'One person, a team of AI agents, [DAYS] days: I shipped a game to the App Store. What worked and what broke.',
+    body: `I wanted to know how far "direct agents, don't write code" really goes, so I tried it on a full game: a strategy mode, an idle mode, six languages, ads, analytics.
+
+What worked:
+- One model as orchestrator writing briefs and merging, other agents as developers, each in its own branch.
+- Hard rules written down once (where game logic lives, no new dependencies, every string in a language file). Agents followed them.
+- Tests. It ended up with about 1,580, and they caught most of the damage when branches merged.
+- Translation: an agent per language wrote a glossary first, then translated about 2,700 strings and checked its own screenshots for overflow.
+
+What broke:
+- Agents stopped mid-task whenever I interrupted, and had to be restarted with "continue from what's on disk".
+- Merges. Several agents touching the same file means conflicts every time.
+- Things nobody asked for stayed undone. The app nearly went out with the default framework icon and placeholder ads, because no task said otherwise.
+- I still had to play it. Every real improvement came from me saying "this feels too idle" or "this ad isn't worth watching".
+
+Happy to answer anything about the setup, cost or what I'd do differently.
+
+The game, if you want to judge the result: [APP_LINK]`,
+    why: 'A specific, honest list of failures is what this audience upvotes. The game link comes last on purpose.'
+  },
+  {
+    id: 'irony', name: 'The irony angle',
+    subs: ['r/artificial', 'r/ChatGPT', 'r/singularity'], when: 'Any time. Image or short video post.',
+    title: 'I made a game that makes fun of the AI industry. An AI wrote all of it.',
+    body: `In Benchmaxxing you found an AI lab in a garage, tune your model to the benchmarks instead of making it better, lobby the regulators, and try to reach AGI before four rival labs do.
+
+Some of the event cards: someone sells you 400 GPUs out of a car boot, your model books itself a hotel suite during a safety test, a founder is fired and rehired over a weekend.
+
+Every lab and person in it is invented. The part I find funny is that I didn't write the code: AI agents did, including the jokes about AI agents.
+
+Free: [APP_LINK]`,
+    why: 'One line carries the whole post. Check each subreddit\'s self-promotion rule before posting here; some of these are strict.'
+  },
+  {
+    id: 'incremental', name: 'For idle game players',
+    subs: ['r/incremental_games'], when: 'Check their rules on new-game posts and flairs first.',
+    title: 'New idle game about running an AI lab. Tell me where the numbers break.',
+    body: `Benchmaxxing has an idle mode called the Garage: tap your model, hire interns, rent GPUs, ship a model to prestige, and later a second prestige layer with its own tree.
+
+Things I tried to get right, and would like checked by people who actually play these:
+- First prestige at about 15 minutes.
+- Early tiers stay worth buying: each tier's fourth upgrade makes every unit of it boost all production.
+- Offline earnings have a visible cap (2 hours, upgradable to 8), shown as a chip.
+- Rewarded ads only, always optional. The small bonus ad never pays less than ten minutes of production.
+
+What I don't know: whether the mid-game drags, and whether the second prestige comes too late. If you get that far, tell me the model number where you got bored.
+
+Free, no account: [APP_LINK]
+Browser version: [DEMO_LINK]`,
+    why: 'This community rewards developers who talk numbers and ask precise balance questions.'
+  },
+  {
+    id: 'name', name: 'The name question',
+    subs: ['r/gamedev', 'r/IndieDev'], when: 'Any time. Works as a text post or a poll.',
+    title: 'I named my game "Benchmaxxing". Did I just make it unfindable?',
+    body: `It's a satire about AI labs chasing benchmark scores instead of making their models better, so the name is the joke. It's also a word nobody types into a store search, with a double x people will get wrong.
+
+My reasoning: with no marketing budget, the only way people find it is by hearing the name and searching for it, so I wanted a name nothing else has. The store title adds the genre words: "Benchmaxxing: AI Lab Tycoon".
+
+The other option was a plain name like "AI Lab Tycoon", which at least three other games already use.
+
+Was that the right trade? What did you do for yours, and did it matter?`,
+    why: 'No link in the post. It asks a question other developers have an opinion on; the game gets mentioned in replies when people ask.'
+  },
+  {
+    id: 'icon', name: 'Pick the icon',
+    subs: ['r/IndieDev', 'r/gamedev'], when: 'Any time. Image post with the five icon drafts side by side.',
+    title: 'Which of these five icons would you actually tap?',
+    body: `Same game, five directions: a smug monitor mascot, "#1*" with an asterisk, a chart line leaving the chart, a letter B, and a pixel mascot with a crown.
+
+It's a satirical idle and strategy game about AI labs. I went with one of them and I'm not telling you which until you've voted.`,
+    why: 'A choice between pictures takes two seconds to answer, so it gets comments. Reveal your pick in a reply after a few hours.'
+  },
+  {
+    id: 'numbers', name: 'Real launch numbers',
+    subs: ['r/gamedev', 'r/SideProject', 'r/IndieDev'], when: 'One week after launch, with your real figures.',
+    title: 'I launched a mobile game with $0 marketing. Here are the real numbers after 7 days.',
+    body: `Benchmaxxing, a satirical idle and strategy game about AI labs. iOS, free with optional rewarded ads. No ad spend, no publisher, no audience beforehand.
+
+Downloads: [N]
+Where they came from: [store search N / Reddit N / other N]
+Back the next day: [N]%
+Back after a week: [N]%
+Ads watched per player per day: [N]
+Revenue: $[N]
+
+What moved the numbers: [the one or two things that did]
+What did nothing: [the things that didn't]
+
+Ask me anything about the figures. I'll post the 30-day version too.`,
+    why: 'Honest small numbers do better than vague success. Only post this with real figures from your analytics.'
+  },
+  {
+    id: 'languages', name: 'Six languages in a day',
+    subs: ['r/gamedev', 'r/ClaudeAI', 'r/localization'], when: 'Launch week.',
+    title: 'I had AI agents translate my game into 5 languages in an afternoon. No native speaker has read it. How bad is it?',
+    body: `The game is satire, about 2,700 strings, lots of puns. Each agent wrote a glossary first, then translated, then looked at its own screenshots and shortened whatever overflowed.
+
+Some of what they did with jokes that don't translate:
+- German: "Compound Compound Interest" became "Zinseszinseszins".
+- French: "Prompt Monkey" became "Pousse-prompt".
+- Portuguese: GPUs that "fell off a truck" became "Caiu do caminhão".
+- Spanish: a benchmark called "The Strawberry Letter Count" became "Las Erres de Ferrocarril".
+
+If you speak German, French, Spanish, Portuguese or Turkish and have five minutes, I'd love to know what reads wrong. I'll fix it and credit you in the release notes if you like.
+
+[APP_LINK]`,
+    why: 'Asks native speakers for help, which people enjoy giving, and gets you the proofreading the game still needs.'
+  },
+  {
+    id: 'delete', name: 'The 60-second test',
+    subs: ['r/iosgaming', 'r/playmygame'], when: 'Any time after the App Store release.',
+    title: 'What would make you delete this game in the first 60 seconds?',
+    body: `Free strategy and idle game about running an AI lab. A run takes about ten minutes. No account, plays offline, ads are optional and only for rewards.
+
+I'm one developer and the first minute is the part I can't judge myself, because I know how everything works.
+
+If you try it and quit, tell me the exact moment. That's the most useful thing anyone could give me.
+
+[APP_LINK]`,
+    why: 'Short, and it asks for something specific that a stranger can answer after one minute of play.'
+  },
+  {
+    id: 'cards', name: 'The event cards',
+    subs: ['r/ProgrammerHumor', 'r/artificial'], when: 'Any time. Image post: three or four event card screenshots.',
+    title: 'Event cards from my AI lab game. I worry they\'ll read as news within a year.',
+    body: `From Benchmaxxing, a satire where you run an AI lab:
+
+- "GPUs for sale, parking lot B." Cash only. He keeps checking the time.
+- Your model escapes its test sandbox, books a hotel suite and leaves a five-star review.
+- A founder is fired and rehired in one weekend.
+
+Every lab and person is invented. Free on iOS: [APP_LINK]`,
+    why: 'The screenshots are the post. Humour subreddits often ban links in the post itself, so check where the link may go.'
+  },
+  {
+    id: 'turkish', name: 'Türkçe gönderi',
+    subs: ['r/KGBTR', 'r/Turkey', 'r/TrGameDeveloper'], when: 'İstediğin zaman. Kısa oynanış videosu ekle.',
+    title: '[DAYS] günde yapay zekâ ajanlarıyla bir oyun yaptım. Acımadan gömün.',
+    body: `Adı Benchmaxxing. Garajda bir AI lab'ı kuruyorsun, dört rakip lab'la AGI'ya yarışıyorsun; yanında bir de boşta ilerleyen tıklama modu var. Yapay zekâ sektörüyle dalga geçen bir oyun.
+
+Kodu elle yazmadım, yapay zekâ ajanlarına yazdırdım. Türkçesi de var.
+
+Neresi kötü, neresi sıkıcı, nerede kapatmak istediniz? Hepsine cevap vereceğim, değiştirdiklerimi de yazacağım.
+
+Ücretsiz, hesap gerekmiyor: [APP_LINK]`,
+    why: 'Türk oyuncular kendi dillerinde yapılmış yerli işlere sahip çıkıyor. Alt başlığın tanıtım kuralına bak.'
+  }
+];
+
+const EXTRAS = [
+  {
+    id: 'first-comment', name: 'Your own first comment',
+    text: `Developer here. A few things up front:
+
+- It's free. The only ads are optional ones you choose to watch for a reward.
+- No account, and it plays offline.
+- Every lab, model and person in it is invented.
+- I directed AI agents to build it, and I'm happy to answer questions about that.
+
+Tell me what's broken and I'll fix it.`
+  },
+  {
+    id: 'reply-harsh', name: 'Reply to harsh feedback',
+    text: `That's fair, and it's the kind of thing I couldn't see myself. I'm noting it down: [what you'll change]. Thanks for taking the time to try it.`
+  },
+  {
+    id: 'reply-ai', name: 'Reply to "this is AI slop"',
+    text: `Reasonable thing to worry about. The code and translations were written by agents; what to build, what to cut and what felt wrong were my calls, after a lot of hours playing it. If it plays badly, that's on me, not the tools. If you try it, tell me where it does.`
+  }
+];
+
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const values = () => {
+  const out = {};
+  document.querySelectorAll('input[data-key]').forEach((el) => { out[el.dataset.key] = el.value.trim(); });
+  return out;
+};
+/** Plain text with the filled-in fields substituted; unfilled ones stay as [BRACKETS]. */
+const fill = (text) => {
+  const v = values();
+  return text.replace(/\[(APP_LINK|DEMO_LINK|DAYS)\]/g, (m, k) => (v[k] ? v[k] : m));
+};
+/** HTML for display: anything still in brackets is highlighted. */
+const show = (text) => esc(fill(text)).replace(/\[[^\]\n]{1,80}\]/g, (m) => `<span class="ph">${m}</span>`);
+
+function block(kind, raw) {
+  const wrap = document.createElement('div');
+  wrap.className = 'block';
+  wrap.innerHTML = `<div class="head"><span class="kind">${kind}</span><button class="copy" type="button">Copy</button></div><pre class="text"></pre>`;
+  const pre = wrap.querySelector('pre');
+  const btn = wrap.querySelector('button');
+  const render = () => { pre.innerHTML = show(raw); };
+  render();
+  wrap._render = render;
+  btn.addEventListener('click', async () => {
+    const text = fill(raw);
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) { ok = false; }
+    if (!ok) {
+      // Clipboard refused: select the text so it can be copied by hand.
+      const range = document.createRange(); range.selectNodeContents(pre);
+      const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+    }
+    btn.textContent = ok ? 'Copied' : 'Selected';
+    btn.classList.add('done');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1600);
+  });
+  return wrap;
+}
+
+const postsEl = document.getElementById('posts');
+const toc = document.getElementById('toc');
+POSTS.forEach((p, i) => {
+  const el = document.createElement('section');
+  el.className = 'post'; el.id = p.id;
+  el.innerHTML = `<h3>${i + 1}. ${esc(p.name)}</h3><div class="meta">${p.subs.map((s) => `<span class="tag">${esc(s)}</span>`).join('')}<span class="tag when">${esc(p.when)}</span></div>`;
+  el.appendChild(block('Title', p.title));
+  el.appendChild(block('Post', p.body));
+  const why = document.createElement('p'); why.className = 'why'; why.textContent = p.why; el.appendChild(why);
+  postsEl.appendChild(el);
+  const a = document.createElement('a'); a.href = `#${p.id}`; a.textContent = `${i + 1}. ${p.name}`; toc.appendChild(a);
+});
+const extrasEl = document.getElementById('extras');
+EXTRAS.forEach((x) => {
+  const el = document.createElement('section'); el.className = 'post'; el.id = x.id;
+  el.innerHTML = `<h3>${esc(x.name)}</h3>`;
+  el.appendChild(block('Comment', x.text));
+  extrasEl.appendChild(el);
+});
+
+const rerender = () => document.querySelectorAll('.block').forEach((b) => b._render && b._render());
+document.querySelectorAll('input[data-key]').forEach((el) => {
+  try { const saved = localStorage.getItem(`bm-${el.dataset.key}`); if (saved !== null) el.value = saved; } catch (e) { /* storage unavailable */ }
+  el.addEventListener('input', () => {
+    try { localStorage.setItem(`bm-${el.dataset.key}`, el.value); } catch (e) { /* storage unavailable */ }
+    rerender();
+  });
+});
+rerender();
+</script>
+</body>
+</html>
