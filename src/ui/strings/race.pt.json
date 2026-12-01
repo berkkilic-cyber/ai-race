@@ -22,7 +22,7 @@
   "ui.explain.channel.open": "Tudo se espalha mais fácil (o dos rivais também)",
   "ui.explain.channel.kind.jump": "Pode pular uma região vizinha ao se espalhar",
   "ui.explain.channel.kind.open": "Se espalha mais fácil em todo lugar, rivais também",
-  "ui.explain.channel.kind.clear": "Passa por: {barrier}",
+  "ui.explain.channel.kind.clear": "Supera {barrier}",
   "ui.explain.flag.canAcquire": "Permite comprar labs rivais",
   "ui.explain.fx.gain.self": "Você ganha {amount} agora",
   "ui.explain.fx.gain.other": "{who} ganha {amount}",

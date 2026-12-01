@@ -20,7 +20,7 @@
   "ui.banner.tierShort": "N{tier}",
   "ui.map.leaderboard": "Fatia mundial",
   "ui.map.leaderboardRow": "{lab}: {share}",
-  "ui.map.reach.blocked": "Bloqueado por: {barriers}.",
+  "ui.map.reach.blocked": "No caminho: {barriers}.",
   "ui.map.reach.unlock": "Para atravessar: {nodes}.",
   "ui.map.reach.unlockOne": "{barrier}: {nodes}.",
   "ui.map.reach.slow": "Até lá, seus usuários só chegam aqui devagar. Lançar aqui ainda funciona.",

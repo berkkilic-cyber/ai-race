@@ -82,8 +82,9 @@ headlines (present tense, no article at the start: "Lab X lança modelo e promet
   default mapping is right for Portuguese (ã → Ã, ç → Ç, ê → Ê), so `casing: 'default'`. Portuguese
   keeps its accents in capitals (URGENTE, EM APURAÇÃO). Titles, labels and buttons use sentence
   case (only the first word and names capitalised), never English title case.
-- **Punctuation:** straight quotes "…" as in the English files; no space before ! ? : (that is
-  French). Thousands and decimals are never typed into strings.
+- **Punctuation:** curly quotes “…” for quoted speech and titles (Portuguese typography, and no
+  escaping in JSON); no space before ! ? : (that is French). Thousands and decimals are never typed
+  into strings.
 - **Length:** Portuguese runs 20 to 35 % longer than English. Labels, chips, tabs and the top strip
   are written as short as the English, with the shorter synonym: "Comprar" not "Comprar melhoria",
   "Fatia" not "Participação de mercado", "Jornal" not "Notícias", "Pódio" not "Classificação".
