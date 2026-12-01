@@ -85,6 +85,9 @@ for (const l of locales) {
 const config = {
   configVersion: 0,
   apple: {
+    // Must be the app's version: the tool refuses to touch the version (and so never creates the
+    // languages) without it.
+    version: require(path.join(root, 'app.json')).expo.version,
     copyright: `${new Date().getFullYear()} Benchmaxxing`,
     categories: [['GAMES', 'GAMES_STRATEGY', 'GAMES_SIMULATION']],
     info,
