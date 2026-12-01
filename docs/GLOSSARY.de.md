@@ -73,6 +73,8 @@ Mean about the industry, never about the player.
 
 | English | Deutsch | Note |
 | --- | --- | --- |
+| Run (one game) | Partie | "Neue Partie", "Partielänge", "Volle Partie"; "Rennen" for the mode and the race itself |
+| Founder | Gründer / Gründerprofil | The founder step and card: "Gründerprofil" (it names a type, not a person) |
 | Hype | Hype | Kept; no plural, no article as a resource |
 | Cash | Geld | Resource |
 | Compute | Compute | Kept (das Compute); "Rechenleistung" in running text only |
@@ -138,13 +140,14 @@ Mean about the industry, never about the player.
 
 ## Difficulty
 
-The level cards fit about nine capitals and the name may have at most 14 characters.
+The level cards show about eight capitals beside the multiplier ("Pkt. ×1,35"), and the name may
+have at most 14 characters. The multiplier on the card is "Pkt. ×{mult}"; elsewhere "Punkte ×{mult}".
 
 | English | Deutsch | Note |
 | --- | --- | --- |
-| Sandbox | Sandkasten | The German word; "Sandbox" is also known but the playground reading is the joke |
+| Sandbox | Sandbox | German gamers say "Sandbox" ("Sandbox-Modus"); "Sandkasten" (10 capitals) was clipped on the card |
 | Frontier | Vorhut | "Vanguard": the frontier labs as the front line; "Frontier" means nothing in German |
-| Arms Race | Wettrüsten | The exact German term |
+| Arms Race | Wettlauf | "Race against each other". "Wettrüsten", the exact term, was clipped on the card next to "Pkt. ×1,35"; eight capitals is the most a card shows beside its multiplier |
 | Hard Takeoff | Endspiel | "Harter Takeoff" is too long and unknown outside AI safety; "Endspiel" says hardest |
 | Difficulty | Schwierigkeit | "Stufe" is taken by Tier |
 
@@ -159,7 +162,7 @@ The level cards fit about nine capitals and the name may have at most 14 charact
 | Tap | Tippen | Imperative "Tipp" |
 | Build (tab) | Bauen | |
 | Upgrades | Upgrades | |
-| Ship (a model) | shippen / veröffentlichen | Button "Shippen"; "Ship it!" = "Raus damit!"; running text "veröffentlichen" or "rausbringen" |
+| Ship (a model) | Release / veröffentlichen | Tab "Release"; "Ship it!" = "Raus damit!"; running text "veröffentlichen" or "rausbringen"; "shippen" only in jokes and the banner ("Du hast geshippt") |
 | Generation / next model | Generation / nächstes Modell | |
 | Lab Rep | Lab-Ruf | "Ruf" alone where tight |
 | Perk | Perk | As German gamers say it |
@@ -168,14 +171,14 @@ The level cards fit about nine capitals and the name may have at most 14 charact
 | Away earnings | Offline-Ertrag | |
 | Owned | im Besitz | "{count} Stück" in tight rows |
 | Stage (where the lab lives) | Standort | "Stufe" is taken by Tier; "Standort: {stage}" so the name needs no article |
-| The Garage / The Office / The Data Centre | Die Garage / Das Büro / Das Rechenzentrum | Stage names; as placeholders they stand after a colon |
-| The Company Town | Die Firmenstadt | |
+| The Garage / The Office / The Data Centre | Garage / Büro / Rechenzentrum | Stage names without article, so they work as labels and placeholders ("Ab Standort {stage}", "Nächster: {name}") |
+| The Company Town | Firmenstadt | |
 | Latent Space | Latenter Raum | The term German ML texts use |
 | Training run | Trainingslauf | |
 | Candidate (model) | Kandidat | "Kandidaten: {count}" |
 | Slot | Slot | |
 | Keep / Swap in / Scrap | Behalten / Einsetzen / Verschrotten | |
-| Rarity: Weekend Project / Series A / Frontier / Allegedly Sentient | Wochenendprojekt / Series A / Vorhut / Angeblich bewusst | "Series A" as the German startup scene says it; "Vorhut" as the difficulty |
+| Rarity: Weekend Project / Series A / Frontier / Allegedly Sentient | Wochenendprojekt / Series A / Spitzenklasse / Angeblich bewusst | "Series A" as the German startup scene says it; "Spitzenklasse" reads as a rarity tier, "Vorhut" (the difficulty) would not |
 | Staff | Team | |
 | Research / Product / Safety (lanes) | Forschung / Produkt / Sicherheit | |
 | Helpers / townsfolk | Helfer / Einwohner | |

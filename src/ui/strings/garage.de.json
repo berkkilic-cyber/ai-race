@@ -135,7 +135,7 @@
   "ui.ads.placement.crate": "Bonuskiste",
   "ui.ads.placement.prestigeBonus": "Release mit +{pct} Hype",
   "ui.ads.placement.bonusMultiply": "Ansehen für ×{mult}",
-  "ui.ads.placement.bonusBig": "Ansehen für großen Bonus",
+  "ui.ads.placement.bonusBig": "Großer Bonus",
   "ui.ads.reward.offlineDouble": "+{amount} Token",
   "ui.ads.reward.boost": "+{minutes} min, stapelbar bis {hours} h",
   "ui.ads.reward.frenzyExtend": "Rausch +{seconds} s",
