@@ -118,7 +118,7 @@ export const LOCALE_TABLE = [
     // no-break space as French writes it; SI duration symbols with "j" for jour (docs/GLOSSARY.fr.md).
     number: { ...COMMA_LATIN, group: NBSP, percentSpace: true, units: { K: 'k', M: 'M', B: 'Md', T: 'Bn' }, duration: { d: 'j', h: 'h', m: 'min', s: 's' } },
     casing: 'default',
-    ready: false,
+    ready: true,
   },
 ] as const satisfies readonly LocaleInfo[];
 
