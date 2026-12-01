@@ -109,7 +109,17 @@ export const LOCALE_TABLE = [
     casing: 'nouns',
     ready: true,
   },
-  { code: 'fr', nativeName: 'Français', short: 'FR', tags: ['fr'], number: { ...COMMA_LATIN, group: NBSP }, casing: 'default', ready: false },
+  {
+    code: 'fr',
+    nativeName: 'Français',
+    short: 'FR',
+    tags: ['fr'],
+    // k / M / Md / Bn: in French "billion" is 10^12 and 10^9 is "milliard" (Md); "43 %" with a
+    // no-break space as French writes it; SI duration symbols with "j" for jour (docs/GLOSSARY.fr.md).
+    number: { ...COMMA_LATIN, group: NBSP, percentSpace: true, units: { K: 'k', M: 'M', B: 'Md', T: 'Bn' }, duration: { d: 'j', h: 'h', m: 'min', s: 's' } },
+    casing: 'default',
+    ready: false,
+  },
 ] as const satisfies readonly LocaleInfo[];
 
 export type Locale = (typeof LOCALE_TABLE)[number]['code'];

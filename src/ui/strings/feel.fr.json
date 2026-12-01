@@ -1,1 +1,8 @@
-{}
+{
+  "ui.feel.sound": "Effets sonores",
+  "ui.feel.soundHint": "Suit le mode silencieux",
+  "ui.feel.music": "Musique",
+  "ui.feel.musicHint": "Un morceau pour la course, un pour le Garage",
+  "ui.feel.haptics": "Vibrations",
+  "ui.feel.hapticsHint": "Petites vibrations sur les téléphones compatibles"
+}
