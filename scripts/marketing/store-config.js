@@ -64,6 +64,21 @@ function translated(lang) {
   return { description, promoText, releaseNotes: rest.find((x) => x !== promoText) };
 }
 
+/**
+ * The ten captioned screenshots of a language, as paths from the project root, for the
+ * 6.5-inch iPhone slot (2688x1242). Languages without their own set get none: the App Store
+ * then shows the primary language's screenshots.
+ */
+function screenshots(lang) {
+  const rel = path.join('docs', 'marketing', 'screenshots', lang, '2688x1242');
+  const abs = path.join(root, rel);
+  if (!fs.existsSync(abs)) return null;
+  const files = fs.readdirSync(abs).filter((f) => /^\d\d-.*\.(jpg|png)$/.test(f)).sort();
+  if (files.length === 0) return null;
+  if (files.length > 10) throw new Error(`${rel}: ${files.length} screenshots, Apple allows 10`);
+  return { APP_IPHONE_65: files.map((f) => path.posix.join(...rel.split(path.sep), f)) };
+}
+
 const info = {};
 for (const l of locales) {
   for (const code of l.locale.split(',').map((c) => c.trim())) {
@@ -79,6 +94,8 @@ for (const l of locales) {
       marketingUrl: `${SITE}/`,
       privacyPolicyUrl: `${SITE}/privacy.html`,
     };
+    const shots = l.kind === 'translation' ? screenshots(code.split('-')[0]) : null;
+    if (shots) info[code].screenshots = shots;
   }
 }
 

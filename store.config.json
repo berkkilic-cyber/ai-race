@@ -34,7 +34,21 @@
         "releaseNotes": "The first version. Found a lab, race four rivals to AGI, and try not to get banned in every country at once. Thank you for playing on day one.",
         "supportUrl": "https://airace.bkpersonalprojects.com/",
         "marketingUrl": "https://airace.bkpersonalprojects.com/",
-        "privacyPolicyUrl": "https://airace.bkpersonalprojects.com/privacy.html"
+        "privacyPolicyUrl": "https://airace.bkpersonalprojects.com/privacy.html",
+        "screenshots": {
+          "APP_IPHONE_65": [
+            "docs/marketing/screenshots/en/2688x1242/01-garage-town.jpg",
+            "docs/marketing/screenshots/en/2688x1242/02-map.jpg",
+            "docs/marketing/screenshots/en/2688x1242/03-event.jpg",
+            "docs/marketing/screenshots/en/2688x1242/04-trees.jpg",
+            "docs/marketing/screenshots/en/2688x1242/05-office.jpg",
+            "docs/marketing/screenshots/en/2688x1242/06-shipday.jpg",
+            "docs/marketing/screenshots/en/2688x1242/07-daily.jpg",
+            "docs/marketing/screenshots/en/2688x1242/08-end.jpg",
+            "docs/marketing/screenshots/en/2688x1242/09-founder.jpg",
+            "docs/marketing/screenshots/en/2688x1242/10-garage.jpg"
+          ]
+        }
       },
       "en-GB": {
         "title": "Benchmaxxing: AI Lab Tycoon",
@@ -59,7 +73,21 @@
         "releaseNotes": "The first version. Found a lab, race four rivals to AGI, and try not to get banned in every country at once. Thank you for playing on day one.",
         "supportUrl": "https://airace.bkpersonalprojects.com/",
         "marketingUrl": "https://airace.bkpersonalprojects.com/",
-        "privacyPolicyUrl": "https://airace.bkpersonalprojects.com/privacy.html"
+        "privacyPolicyUrl": "https://airace.bkpersonalprojects.com/privacy.html",
+        "screenshots": {
+          "APP_IPHONE_65": [
+            "docs/marketing/screenshots/en/2688x1242/01-garage-town.jpg",
+            "docs/marketing/screenshots/en/2688x1242/02-map.jpg",
+            "docs/marketing/screenshots/en/2688x1242/03-event.jpg",
+            "docs/marketing/screenshots/en/2688x1242/04-trees.jpg",
+            "docs/marketing/screenshots/en/2688x1242/05-office.jpg",
+            "docs/marketing/screenshots/en/2688x1242/06-shipday.jpg",
+            "docs/marketing/screenshots/en/2688x1242/07-daily.jpg",
+            "docs/marketing/screenshots/en/2688x1242/08-end.jpg",
+            "docs/marketing/screenshots/en/2688x1242/09-founder.jpg",
+            "docs/marketing/screenshots/en/2688x1242/10-garage.jpg"
+          ]
+        }
       },
       "en-AU": {
         "title": "Benchmaxxing: AI Lab Tycoon",
@@ -84,7 +112,21 @@
         "releaseNotes": "The first version. Found a lab, race four rivals to AGI, and try not to get banned in every country at once. Thank you for playing on day one.",
         "supportUrl": "https://airace.bkpersonalprojects.com/",
         "marketingUrl": "https://airace.bkpersonalprojects.com/",
-        "privacyPolicyUrl": "https://airace.bkpersonalprojects.com/privacy.html"
+        "privacyPolicyUrl": "https://airace.bkpersonalprojects.com/privacy.html",
+        "screenshots": {
+          "APP_IPHONE_65": [
+            "docs/marketing/screenshots/en/2688x1242/01-garage-town.jpg",
+            "docs/marketing/screenshots/en/2688x1242/02-map.jpg",
+            "docs/marketing/screenshots/en/2688x1242/03-event.jpg",
+            "docs/marketing/screenshots/en/2688x1242/04-trees.jpg",
+            "docs/marketing/screenshots/en/2688x1242/05-office.jpg",
+            "docs/marketing/screenshots/en/2688x1242/06-shipday.jpg",
+            "docs/marketing/screenshots/en/2688x1242/07-daily.jpg",
+            "docs/marketing/screenshots/en/2688x1242/08-end.jpg",
+            "docs/marketing/screenshots/en/2688x1242/09-founder.jpg",
+            "docs/marketing/screenshots/en/2688x1242/10-garage.jpg"
+          ]
+        }
       },
       "en-CA": {
         "title": "Benchmaxxing: AI Lab Tycoon",
@@ -109,7 +151,21 @@
         "releaseNotes": "The first version. Found a lab, race four rivals to AGI, and try not to get banned in every country at once. Thank you for playing on day one.",
         "supportUrl": "https://airace.bkpersonalprojects.com/",
         "marketingUrl": "https://airace.bkpersonalprojects.com/",
-        "privacyPolicyUrl": "https://airace.bkpersonalprojects.com/privacy.html"
+        "privacyPolicyUrl": "https://airace.bkpersonalprojects.com/privacy.html",
+        "screenshots": {
+          "APP_IPHONE_65": [
+            "docs/marketing/screenshots/en/2688x1242/01-garage-town.jpg",
+            "docs/marketing/screenshots/en/2688x1242/02-map.jpg",
+            "docs/marketing/screenshots/en/2688x1242/03-event.jpg",
+            "docs/marketing/screenshots/en/2688x1242/04-trees.jpg",
+            "docs/marketing/screenshots/en/2688x1242/05-office.jpg",
+            "docs/marketing/screenshots/en/2688x1242/06-shipday.jpg",
+            "docs/marketing/screenshots/en/2688x1242/07-daily.jpg",
+            "docs/marketing/screenshots/en/2688x1242/08-end.jpg",
+            "docs/marketing/screenshots/en/2688x1242/09-founder.jpg",
+            "docs/marketing/screenshots/en/2688x1242/10-garage.jpg"
+          ]
+        }
       },
       "tr": {
         "title": "Benchmaxxing: AI Lab Tycoon",
@@ -134,7 +190,21 @@
         "releaseNotes": "İlk sürüm. Bir lab kur, dört rakiple AGI'ya yarış ve aynı anda bütün ülkelerde yasaklanmamaya çalış. İlk günden oynadığın için teşekkürler.",
         "supportUrl": "https://airace.bkpersonalprojects.com/",
         "marketingUrl": "https://airace.bkpersonalprojects.com/",
-        "privacyPolicyUrl": "https://airace.bkpersonalprojects.com/privacy.html"
+        "privacyPolicyUrl": "https://airace.bkpersonalprojects.com/privacy.html",
+        "screenshots": {
+          "APP_IPHONE_65": [
+            "docs/marketing/screenshots/tr/2688x1242/01-garage-town.jpg",
+            "docs/marketing/screenshots/tr/2688x1242/02-map.jpg",
+            "docs/marketing/screenshots/tr/2688x1242/03-event.jpg",
+            "docs/marketing/screenshots/tr/2688x1242/04-trees.jpg",
+            "docs/marketing/screenshots/tr/2688x1242/05-office.jpg",
+            "docs/marketing/screenshots/tr/2688x1242/06-shipday.jpg",
+            "docs/marketing/screenshots/tr/2688x1242/07-daily.jpg",
+            "docs/marketing/screenshots/tr/2688x1242/08-end.jpg",
+            "docs/marketing/screenshots/tr/2688x1242/09-founder.jpg",
+            "docs/marketing/screenshots/tr/2688x1242/10-garage.jpg"
+          ]
+        }
       },
       "es-MX": {
         "title": "Benchmaxxing: Magnate de IA",
@@ -157,7 +227,21 @@
         "releaseNotes": "La primera versión. Funda un lab, corre contra cuatro rivales hacia la AGI e intenta que no te veten en todos los países a la vez. Gracias por jugar desde el primer día.",
         "supportUrl": "https://airace.bkpersonalprojects.com/",
         "marketingUrl": "https://airace.bkpersonalprojects.com/",
-        "privacyPolicyUrl": "https://airace.bkpersonalprojects.com/privacy.html"
+        "privacyPolicyUrl": "https://airace.bkpersonalprojects.com/privacy.html",
+        "screenshots": {
+          "APP_IPHONE_65": [
+            "docs/marketing/screenshots/es/2688x1242/01-garage-town.jpg",
+            "docs/marketing/screenshots/es/2688x1242/02-map.jpg",
+            "docs/marketing/screenshots/es/2688x1242/03-event.jpg",
+            "docs/marketing/screenshots/es/2688x1242/04-trees.jpg",
+            "docs/marketing/screenshots/es/2688x1242/05-office.jpg",
+            "docs/marketing/screenshots/es/2688x1242/06-shipday.jpg",
+            "docs/marketing/screenshots/es/2688x1242/07-daily.jpg",
+            "docs/marketing/screenshots/es/2688x1242/08-end.jpg",
+            "docs/marketing/screenshots/es/2688x1242/09-founder.jpg",
+            "docs/marketing/screenshots/es/2688x1242/10-garage.jpg"
+          ]
+        }
       },
       "es-ES": {
         "title": "Benchmaxxing: Magnate de IA",
@@ -180,7 +264,21 @@
         "releaseNotes": "La primera versión. Funda un lab, corre contra cuatro rivales hacia la AGI e intenta que no te veten en todos los países a la vez. Gracias por jugar desde el primer día.",
         "supportUrl": "https://airace.bkpersonalprojects.com/",
         "marketingUrl": "https://airace.bkpersonalprojects.com/",
-        "privacyPolicyUrl": "https://airace.bkpersonalprojects.com/privacy.html"
+        "privacyPolicyUrl": "https://airace.bkpersonalprojects.com/privacy.html",
+        "screenshots": {
+          "APP_IPHONE_65": [
+            "docs/marketing/screenshots/es/2688x1242/01-garage-town.jpg",
+            "docs/marketing/screenshots/es/2688x1242/02-map.jpg",
+            "docs/marketing/screenshots/es/2688x1242/03-event.jpg",
+            "docs/marketing/screenshots/es/2688x1242/04-trees.jpg",
+            "docs/marketing/screenshots/es/2688x1242/05-office.jpg",
+            "docs/marketing/screenshots/es/2688x1242/06-shipday.jpg",
+            "docs/marketing/screenshots/es/2688x1242/07-daily.jpg",
+            "docs/marketing/screenshots/es/2688x1242/08-end.jpg",
+            "docs/marketing/screenshots/es/2688x1242/09-founder.jpg",
+            "docs/marketing/screenshots/es/2688x1242/10-garage.jpg"
+          ]
+        }
       },
       "pt-BR": {
         "title": "Benchmaxxing: Magnata de IA",
@@ -203,7 +301,21 @@
         "releaseNotes": "A primeira versão. Funde um lab, dispute a AGI com quatro rivais e tente não levar ban em todos os países ao mesmo tempo. Valeu por jogar desde o primeiro dia.",
         "supportUrl": "https://airace.bkpersonalprojects.com/",
         "marketingUrl": "https://airace.bkpersonalprojects.com/",
-        "privacyPolicyUrl": "https://airace.bkpersonalprojects.com/privacy.html"
+        "privacyPolicyUrl": "https://airace.bkpersonalprojects.com/privacy.html",
+        "screenshots": {
+          "APP_IPHONE_65": [
+            "docs/marketing/screenshots/pt/2688x1242/01-garage-town.jpg",
+            "docs/marketing/screenshots/pt/2688x1242/02-map.jpg",
+            "docs/marketing/screenshots/pt/2688x1242/03-event.jpg",
+            "docs/marketing/screenshots/pt/2688x1242/04-trees.jpg",
+            "docs/marketing/screenshots/pt/2688x1242/05-office.jpg",
+            "docs/marketing/screenshots/pt/2688x1242/06-shipday.jpg",
+            "docs/marketing/screenshots/pt/2688x1242/07-daily.jpg",
+            "docs/marketing/screenshots/pt/2688x1242/08-end.jpg",
+            "docs/marketing/screenshots/pt/2688x1242/09-founder.jpg",
+            "docs/marketing/screenshots/pt/2688x1242/10-garage.jpg"
+          ]
+        }
       },
       "pt-PT": {
         "title": "Benchmaxxing: Magnata de IA",
@@ -226,7 +338,21 @@
         "releaseNotes": "A primeira versão. Funde um lab, dispute a AGI com quatro rivais e tente não levar ban em todos os países ao mesmo tempo. Valeu por jogar desde o primeiro dia.",
         "supportUrl": "https://airace.bkpersonalprojects.com/",
         "marketingUrl": "https://airace.bkpersonalprojects.com/",
-        "privacyPolicyUrl": "https://airace.bkpersonalprojects.com/privacy.html"
+        "privacyPolicyUrl": "https://airace.bkpersonalprojects.com/privacy.html",
+        "screenshots": {
+          "APP_IPHONE_65": [
+            "docs/marketing/screenshots/pt/2688x1242/01-garage-town.jpg",
+            "docs/marketing/screenshots/pt/2688x1242/02-map.jpg",
+            "docs/marketing/screenshots/pt/2688x1242/03-event.jpg",
+            "docs/marketing/screenshots/pt/2688x1242/04-trees.jpg",
+            "docs/marketing/screenshots/pt/2688x1242/05-office.jpg",
+            "docs/marketing/screenshots/pt/2688x1242/06-shipday.jpg",
+            "docs/marketing/screenshots/pt/2688x1242/07-daily.jpg",
+            "docs/marketing/screenshots/pt/2688x1242/08-end.jpg",
+            "docs/marketing/screenshots/pt/2688x1242/09-founder.jpg",
+            "docs/marketing/screenshots/pt/2688x1242/10-garage.jpg"
+          ]
+        }
       },
       "fr-FR": {
         "title": "Benchmaxxing: Magnat de l'IA",
@@ -250,7 +376,21 @@
         "releaseNotes": "La première version. Fonde un labo, affronte quatre rivaux dans la course à l’AGI et essaie de ne pas te faire interdire dans tous les pays à la fois. Merci de jouer dès le premier jour.",
         "supportUrl": "https://airace.bkpersonalprojects.com/",
         "marketingUrl": "https://airace.bkpersonalprojects.com/",
-        "privacyPolicyUrl": "https://airace.bkpersonalprojects.com/privacy.html"
+        "privacyPolicyUrl": "https://airace.bkpersonalprojects.com/privacy.html",
+        "screenshots": {
+          "APP_IPHONE_65": [
+            "docs/marketing/screenshots/fr/2688x1242/01-garage-town.jpg",
+            "docs/marketing/screenshots/fr/2688x1242/02-map.jpg",
+            "docs/marketing/screenshots/fr/2688x1242/03-event.jpg",
+            "docs/marketing/screenshots/fr/2688x1242/04-trees.jpg",
+            "docs/marketing/screenshots/fr/2688x1242/05-office.jpg",
+            "docs/marketing/screenshots/fr/2688x1242/06-shipday.jpg",
+            "docs/marketing/screenshots/fr/2688x1242/07-daily.jpg",
+            "docs/marketing/screenshots/fr/2688x1242/08-end.jpg",
+            "docs/marketing/screenshots/fr/2688x1242/09-founder.jpg",
+            "docs/marketing/screenshots/fr/2688x1242/10-garage.jpg"
+          ]
+        }
       },
       "fr-CA": {
         "title": "Benchmaxxing: Magnat de l'IA",
@@ -274,7 +414,21 @@
         "releaseNotes": "La première version. Fonde un labo, affronte quatre rivaux dans la course à l’AGI et essaie de ne pas te faire interdire dans tous les pays à la fois. Merci de jouer dès le premier jour.",
         "supportUrl": "https://airace.bkpersonalprojects.com/",
         "marketingUrl": "https://airace.bkpersonalprojects.com/",
-        "privacyPolicyUrl": "https://airace.bkpersonalprojects.com/privacy.html"
+        "privacyPolicyUrl": "https://airace.bkpersonalprojects.com/privacy.html",
+        "screenshots": {
+          "APP_IPHONE_65": [
+            "docs/marketing/screenshots/fr/2688x1242/01-garage-town.jpg",
+            "docs/marketing/screenshots/fr/2688x1242/02-map.jpg",
+            "docs/marketing/screenshots/fr/2688x1242/03-event.jpg",
+            "docs/marketing/screenshots/fr/2688x1242/04-trees.jpg",
+            "docs/marketing/screenshots/fr/2688x1242/05-office.jpg",
+            "docs/marketing/screenshots/fr/2688x1242/06-shipday.jpg",
+            "docs/marketing/screenshots/fr/2688x1242/07-daily.jpg",
+            "docs/marketing/screenshots/fr/2688x1242/08-end.jpg",
+            "docs/marketing/screenshots/fr/2688x1242/09-founder.jpg",
+            "docs/marketing/screenshots/fr/2688x1242/10-garage.jpg"
+          ]
+        }
       },
       "de-DE": {
         "title": "Benchmaxxing: KI-Labor Tycoon",
@@ -298,7 +452,21 @@
         "releaseNotes": "Die erste Version. Gründe ein Lab, lauf vier Rivalen zur AGI davon und versuch, nicht in allen Ländern gleichzeitig verboten zu werden. Danke, dass du vom ersten Tag an dabei bist.",
         "supportUrl": "https://airace.bkpersonalprojects.com/",
         "marketingUrl": "https://airace.bkpersonalprojects.com/",
-        "privacyPolicyUrl": "https://airace.bkpersonalprojects.com/privacy.html"
+        "privacyPolicyUrl": "https://airace.bkpersonalprojects.com/privacy.html",
+        "screenshots": {
+          "APP_IPHONE_65": [
+            "docs/marketing/screenshots/de/2688x1242/01-garage-town.jpg",
+            "docs/marketing/screenshots/de/2688x1242/02-map.jpg",
+            "docs/marketing/screenshots/de/2688x1242/03-event.jpg",
+            "docs/marketing/screenshots/de/2688x1242/04-trees.jpg",
+            "docs/marketing/screenshots/de/2688x1242/05-office.jpg",
+            "docs/marketing/screenshots/de/2688x1242/06-shipday.jpg",
+            "docs/marketing/screenshots/de/2688x1242/07-daily.jpg",
+            "docs/marketing/screenshots/de/2688x1242/08-end.jpg",
+            "docs/marketing/screenshots/de/2688x1242/09-founder.jpg",
+            "docs/marketing/screenshots/de/2688x1242/10-garage.jpg"
+          ]
+        }
       },
       "it": {
         "title": "Benchmaxxing: Magnate dell'IA",
