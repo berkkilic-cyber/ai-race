@@ -89,14 +89,14 @@ describe('detection', () => {
     expect(localeFromTag('tr-TR')).toBe('tr');
     expect(localeFromTag('tr_TR')).toBe('tr');
     expect(localeFromTag('en-GB')).toBe('en');
-    expect(localeFromTag('de-DE')).toBeNull();
+    expect(localeFromTag('ja-JP')).toBeNull();
     expect(localeFromTag(undefined)).toBeNull();
   });
 
   it('picks Turkish only when the first device language is Turkish, and never throws', () => {
     expect(detectDeviceLocale(['tr-TR', 'en-US'])).toBe('tr');
     expect(detectDeviceLocale(['en-US', 'tr-TR'])).toBe('en');
-    expect(detectDeviceLocale(['de-DE'])).toBe('en');
+    expect(detectDeviceLocale(['ja-JP'])).toBe('en');
     expect(detectDeviceLocale([undefined, null, '', 'tr'])).toBe('tr');
     expect(detectDeviceLocale([])).toBe('en');
     const evil = [{ toString: () => { throw new Error('x'); } }];
