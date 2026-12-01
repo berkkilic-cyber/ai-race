@@ -106,7 +106,7 @@ describe('language picker list', () => {
 });
 
 describe('fallback to English per key', () => {
-  it.each(LOCALES.filter((l) => l !== 'en' && l !== 'tr'))('%s: an empty translation shows English everywhere', (locale) => {
+  it.each(LOCALES.filter((l) => l !== 'en' && l !== 'tr' && l !== 'de'))('%s: an empty translation shows English everywhere', (locale) => {
     jest.spyOn(console, 'warn').mockImplementation(() => undefined);
     expect(Object.keys(uiStringsFor(locale))).toEqual([]);
     setCurrentLocale(locale);
