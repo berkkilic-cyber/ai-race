@@ -1,1 +1,5 @@
-{}
+{
+  "ui.difficulty.title": "Dificuldade",
+  "ui.difficulty.multiplier": "Pontos ×{mult}",
+  "ui.difficulty.endLine": "{difficulty} · pontos ×{mult}"
+}

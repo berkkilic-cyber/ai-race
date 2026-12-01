@@ -3,30 +3,30 @@
  * Turkish: format.tr.test.ts). Their rules: src/ui/locale/registry.ts, docs/LOCALES.md.
  */
 import { fmtAmount, fmtCash, fmtCompact, fmtDuration, fmtFixed, fmtHours, fmtInt, fmtNum, fmtPct, fmtUsers, pctText } from '../format';
-import { setCurrentLocale, type Locale } from '../locale/current';
+import { setCurrentLocale } from '../locale/current';
 
 /** No-break space, as format.ts writes it between a number and its unit. */
 const _ = ' ';
 
 afterEach(() => setCurrentLocale('en'));
 
-describe.each(['pt'] as Locale[])('format in %s', (locale) => {
-  beforeEach(() => setCurrentLocale(locale));
+describe('format in pt', () => {
+  beforeEach(() => setCurrentLocale('pt'));
 
-  it('cash: decimal comma, K / M / B / T after a no-break space, dollar sign after', () => {
-    expect(fmtCash(850)).toBe(`850${_}M${_}$`);
-    expect(fmtCash(1200)).toBe(`1,2${_}B${_}$`);
-    expect(fmtCash(2.5e6)).toBe(`2,5${_}T${_}$`);
-    expect(fmtCash(0.04)).toBe(`0,04${_}M${_}$`);
-    expect(fmtCash(-40)).toBe(`-40${_}M${_}$`);
+  it('cash: decimal comma, dollar sign first, mil / mi / bi / tri after a no-break space', () => {
+    expect(fmtCash(850)).toBe(`$850${_}mi`);
+    expect(fmtCash(1200)).toBe(`$1,2${_}bi`);
+    expect(fmtCash(2.5e6)).toBe(`$2,5${_}tri`);
+    expect(fmtCash(0.04)).toBe(`$0,04${_}mi`);
+    expect(fmtCash(-40)).toBe(`-$40${_}mi`);
   });
 
   it('compact numbers and users', () => {
     expect(fmtCompact(950)).toBe('950');
-    expect(fmtCompact(1234)).toBe(`1,2${_}K`);
-    expect(fmtCompact(3.4e6)).toBe(`3,4${_}M`);
+    expect(fmtCompact(1234)).toBe(`1,2${_}mil`);
+    expect(fmtCompact(3.4e6)).toBe(`3,4${_}mi`);
     expect(fmtCompact(3.45)).toBe('3,5');
-    expect(fmtUsers(1400)).toBe(`1,4${_}B`);
+    expect(fmtUsers(1400)).toBe(`1,4${_}bi`);
   });
 
   it('thousands with a dot, percent after the number with no space', () => {
@@ -37,13 +37,15 @@ describe.each(['pt'] as Locale[])('format in %s', (locale) => {
     expect(pctText('12.5')).toBe('12,5%');
   });
 
-  it('decimals, hours, durations and idle amounts', () => {
+  it('decimals, hours, durations (English letters, also the Portuguese ones) and idle amounts', () => {
     expect(fmtNum(1.5)).toBe('1,5');
     expect(fmtFixed(82, 1)).toBe('82,0');
     expect(fmtHours(0.5)).toBe('0,5 h');
     expect(fmtDuration(245_000)).toBe('4m 05s');
     expect(fmtAmount(2.5)).toBe('2,5');
-    expect(fmtAmount(12345)).toBe(`12,3${_}K`);
+    expect(fmtAmount(12345)).toBe(`12,3${_}mil`);
+    expect(fmtAmount(4.2e9)).toBe(`4,2${_}bi`);
+    expect(fmtAmount(7e12)).toBe(`7${_}tri`);
     expect(fmtAmount(1.5e15)).toBe(`1,5${_}Qa`);
     expect(fmtAmount(1.23e72)).toBe('1,23e72');
   });
