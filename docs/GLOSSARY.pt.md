@@ -85,6 +85,8 @@ headlines (present tense, no article at the start: "Lab X lança modelo e promet
 - **Punctuation:** curly quotes “…” for quoted speech and titles (Portuguese typography, and no
   escaping in JSON); no space before ! ? : (that is French). Thousands and decimals are never typed
   into strings.
+- **Perks with amounts** are written "{hype} inicial: {amount}" / "{cash} inicial: {amount}" ("Dinheiro
+  inicial: $81 mi"): "Começa com $81 mi de Dinheiro" wrapped on the founder card.
 - **Length:** Portuguese runs 20 to 35 % longer than English. Labels, chips, tabs and the top strip
   are written as short as the English, with the shorter synonym: "Comprar" not "Comprar melhoria",
   "Fatia" not "Participação de mercado", "Jornal" not "Notícias", "Pódio" not "Classificação".
@@ -143,10 +145,10 @@ headlines (present tense, no article at the start: "Lab X lança modelo e promet
 | Map (tab) | Mapa | |
 | News (tab) | Jornal | "Notícias" is too wide for the rail |
 | Race (tab) | Pódio | The standings tab; "Corrida" is too wide for the rail |
-| Capability | Capacidade | |
+| Capability | Poder | The tree tab fits about eight capitals beside its count ("PODER 7/12"); "Capacidade" was cut off. Models, GPUs, chips, robotics: raw power |
 | Reach | Alcance | |
 | Shadow | Sombra | |
-| Node / upgrade | Melhoria | |
+| Node / upgrade | Melhoria | Owned state on a tile: "Ativa" ("Comprada" did not fit the tile); in the sheet and buttons "Comprada" |
 | Requires | Requer | "Requer: {nodes}" |
 
 ## Endings
@@ -211,7 +213,7 @@ The level cards fit about nine capitals, and the name limit is 14 characters.
 | Candidate (model) | Candidato | |
 | Slot | Vaga | |
 | Keep / Swap in / Scrap | Manter / Trocar / Descartar | |
-| Rarity: Weekend Project / Series A / Frontier / Allegedly Sentient | Projeto de Fds / Série A / Fronteira / Supostamente Senciente | "Fds" is the universal Brazilian short form of "fim de semana"; "Série A" as in startup funding |
+| Rarity: Weekend Project / Series A / Frontier / Allegedly Sentient | Projeto de fim de semana / Série A / Fronteira / Supostamente senciente | "Série A" as in startup funding. If a chip ever cuts the first one, "Projeto de fds" is the short form |
 | Staff | Equipe | |
 | Research / Product / Safety (lanes) | Pesquisa / Produto / Segurança | |
 | Helpers / townsfolk | Ajudantes / moradores | |
@@ -247,7 +249,9 @@ The level cards fit about nine capitals, and the name limit is 14 characters.
 | Market share (box) | Fatia de mercado | |
 
 Front-page templates are written for Portuguese, not translated line by line; placeholders stay
-free of agreement. Newspaper names are parodies of the genre, never real papers.
+free of agreement. Newspaper names are parodies of the genre, never real papers: they follow the
+Brazilian naming pattern ("Diário do Prompt", "Correio da Alucinação", "Gazeta Latente") and avoid
+every word that is a real paper's name on its own ("Folha", "Estado", "Globo").
 
 ## Numbers
 
