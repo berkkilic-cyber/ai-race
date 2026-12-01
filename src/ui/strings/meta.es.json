@@ -23,7 +23,7 @@
   "ui.meta.sheet.looks": "Solo estética",
   "ui.meta.sheet.garage": "Abrir el Garaje",
   "ui.meta.sheet.done": "Listo",
-  "ui.meta.end.reward": "Garaje: +{rep} de reputación · planos ×{mult} durante {minutes} min",
+  "ui.meta.end.reward": "Garaje: +{rep} de rep. · planos ×{mult}, {minutes} min",
   "ui.meta.end.repeat": "Mundo repetido: premio reducido",
   "ui.meta.end.none": "Garaje: este mundo ya no da más",
   "ui.meta.end.garage": "Garaje",

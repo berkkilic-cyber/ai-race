@@ -114,6 +114,8 @@ translated word for word and never explained.
 | English | Español | Note |
 | --- | --- | --- |
 | Trees (tab) | Árbol | The rail label fits five or six letters; "Árboles" in running text |
+| News (tab) | Prensa | "Noticias" did not fit the rail |
+| Race (tab) | Podio | The standings tab; "Carrera" did not fit the rail |
 | Capability | Capacidad | |
 | Reach | Alcance | |
 | Shadow | Sombra | |
@@ -150,7 +152,7 @@ The level cards fit about nine capitals, and the name limit is 14 characters.
 | Sandbox | Novato | The usual Spanish game word for the easiest level ("Arenero" reads as a cat litter tray) |
 | Frontier | Frontera | As in "modelos de frontera", "lab de frontera" |
 | Arms Race | Escalada | "Carrera armamentista" does not fit; "escalada" is the word for an arms race heating up |
-| Hard Takeoff | Hecatombe | The hardest level; "Despegue abrupto" (the AI-safety term) does not fit |
+| Hard Takeoff | Infierno | The hardest level, the usual game word ("modo infierno"); "Despegue abrupto" (the AI-safety term) and "Hecatombe" did not fit the card |
 | Difficulty | Dificultad | |
 | Sprint (run length) | Exprés | |
 | Full run (run length) | Completa | "Partida completa" in running text |
