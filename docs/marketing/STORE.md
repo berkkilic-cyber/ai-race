@@ -20,17 +20,17 @@ The name is **Benchmaxxing** (chosen 28 November 2026; see NAME.md). Where a fie
 
 | Name field | Chars |
 | --- | --- |
-| Benchmaxxing: AI Lab Race | 25 |
+| Benchmaxxing: AI Lab Tycoon | 27 |
 
-Put `benchmaxing` (one x) in the keyword field so the common misspelling still finds the game.
+The brand comes first so that anyone who heard the name finds the game; "AI Lab Tycoon" is the exact phrase the genre is searched and named by (see NAME.md, "Findability"). Put `benchmaxing` (one x) in the keyword field so the common misspelling still finds the game.
 
-**Subtitle options**
+**Subtitle**
 
 | Subtitle | Chars |
 | --- | --- |
-| Run an AI lab. Win the world. | 29 |
-| Found a lab. Beat the rivals. | 29 |
-| A satirical AI strategy game | 28 |
+| Idle clicker startup simulator | 30 |
+
+Genre words only, none repeated from the name: Apple indexes the name, the subtitle and the keyword field, and a repeated word is wasted space. The jokes go in the screenshots and the description.
 
 **Promotional text** (170 max)
 
@@ -66,9 +66,9 @@ Put `benchmaxing` (one x) in the keyword field so the common misspelling still f
 
 **Keywords** (100 bytes; do not repeat words already in the name or subtitle, Apple indexes those already)
 
-`strategy,satire,AGI,startup,simulator,idle,clicker,incremental,world,map,tech,parody,benchmaxing`
+`strategy,satire,AGI,race,empire,business,tech,robot,incremental,parody,benchmaxing,gpu,singularity`
 
-(96 bytes. `benchmaxing` covers the one-x misspelling.)
+(98 bytes. No word from the name or subtitle is repeated. `benchmaxing` covers the one-x misspelling.)
 
 **What's New in version 1.0**
 
@@ -78,15 +78,13 @@ Put `benchmaxing` (one x) in the keyword field so the common misspelling still f
 
 Turkish follows docs/GLOSSARY.tr.md (Hype, AGI and lab stay; Cash = Nakit; the player is "sen").
 
-**Name**: the same as English (names are not translated). Optional suffix: `Benchmaxxing: AI Lab Yarışı` (27).
+**Name**: the same as English, `Benchmaxxing: AI Lab Tycoon` (27). Turkish players type the English genre words (tycoon, idle, clicker), so they stay.
 
 **Subtitle options**
 
 | Subtitle | Chars |
 | --- | --- |
-| Bir AI lab'ı kur, dünyayı kap | 29 |
-| Rakip lab'ları geride bırak | 27 |
-| Hicivli bir AI strateji oyunu | 29 |
+| Yapay zeka şirketi simülasyonu | 30 |
 
 **Promotional text**
 
@@ -120,7 +118,7 @@ Turkish follows docs/GLOSSARY.tr.md (Hype, AGI and lab stay; Cash = Nakit; the p
 
 **Keywords** (100 bytes: Turkish letters count double)
 
-`strateji,hiciv,AGI,girişim,simülasyon,boşta,tıklama,dünya,harita,benchmaxing,parodi,yapay,zeka`
+`strateji,hiciv,idle,clicker,tıklama,girişim,patron,imparatorluk,benchmaxing,robot,AGI,boşta,oyun`
 
 (99 bytes.)
 
@@ -211,3 +209,18 @@ If EAS Update is removed from the store build, the label becomes "Data Not Colle
 **Genre**: Strategy. **Tags** (itch limits the number of tags per page; use the first ones if the field stops you): `strategy`, `satire`, `incremental`, `idle`, `simulation`, `artificial-intelligence`, `world-map`, `mobile-friendly`, `singleplayer`, `turkish`.
 
 (Turkish suffix: "Benchmaxxing'in".)
+
+## Google Play
+
+Google has no hidden keyword field: it reads the title, the short description and the full description.
+
+| Field | Limit | Text |
+| --- | --- | --- |
+| Title | 30 | Benchmaxxing: AI Lab Tycoon |
+| Short description (EN) | 80 | Idle clicker and strategy race: run an AI lab from a garage to superintelligence (80) |
+
+Full description: reuse the App Store description, and make sure these phrases each appear two or three times in natural sentences: "AI lab tycoon", "idle clicker", "AI startup simulator", "strategy game".
+
+## Screenshot captions
+
+Apple reads the words on screenshots for search, so the captions carry keywords too: "Idle AI lab tycoon", "Race rival labs to AGI", "Tap, train, ship models", "Daily challenge", "Play offline".

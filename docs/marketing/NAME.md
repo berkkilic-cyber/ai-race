@@ -74,3 +74,35 @@ So "Race to AGI", "Singularity", "Scaling", "Alignment" and "Lab ... Tycoon" are
 2. Search trademarks for each finalist in classes 9 and 41 (games and entertainment): USPTO, EUIPO and TÜRKPATENT. If unsure, a short paid check by a trademark attorney is cheaper than renaming after launch.
 3. Try to register the handles above on X, TikTok, Instagram, YouTube, Reddit and Discord, and check the .com domain. Pick the name whose handles you can actually get.
 4. Then update `app.json` (`expo.name`), the store texts in STORE.md and the strings that print the name (the start screen title comes from the pack).
+
+## Findability (1 December 2026)
+
+Question from the owner: with no marketing budget, is the name findable?
+
+**Two kinds of finding, and a name can only do one of them.**
+
+1. *Someone heard of the game and types its name.* This is how a zero-budget game is found: every post, clip and friend's recommendation ends in a search for the name. It needs a name nobody else has. "Benchmaxxing" returns no other game.
+2. *Someone types a genre ("idle tycoon") and browses.* This needs genre words in the title and subtitle, and then downloads and ratings to climb. It does not need the brand to be a genre word.
+
+So the title does both jobs in two halves: `Benchmaxxing: AI Lab Tycoon`.
+
+**What the stores look like for our theme (web search, 1 December 2026):**
+
+| Game | Store | Size |
+| --- | --- | --- |
+| AI Takeover Tycoon | Google Play | 100K+ downloads, about 4,200 reviews |
+| Idle AI Tycoon: Tech Empire | App Store | 65 ratings |
+| Lab Tycoon: AI Startup Sim | App Store | new in November 2026, 3 ratings; idle and satirical, the closest to ours |
+| Singularity: AI Tycoon | Google Play | 50+ downloads |
+| AI Lab Tycoon: Frontier Lab | Google Play | new |
+| AI Lab Tycoon: Misaligned | Google Play | idle, with "paradigm shifts" |
+| AI Lab Tycoon | Steam | released 18 November 2026, reviews mostly negative |
+| AI TYCOON | Steam | announced for early 2027 |
+
+Reading: the phrase "AI Lab Tycoon" is what this small genre is called, so it belongs in our title; and at least four games carry it as their whole name, so none of them can be told apart or searched for by name. A generic name would make ours the fifth. Nobody in the niche is big yet.
+
+**Head terms are out of reach.** One tracker's Google Play figures give "tycoon games", "idle games", "idle" and "tycoon" volume scores of 57 to 62 out of 100, all led by a game with about 2.5 million App Store ratings. A rule of thumb from the same kind of tool: aim for terms with volume 20 to 80 and difficulty under 50. We still carry "idle", "tycoon" and "clicker" because they combine into the long phrases we can win ("ai lab tycoon", "ai idle clicker", "ai startup simulator").
+
+**Not measured:** real App Store search volumes for "ai tycoon", "ai lab" or "ai game". Apple's own search data could not be reached from this session, and the free figures above are Google Play estimates from third-party tools. The friend who ranks first for his genre will have a keyword tool: ask him to look up those three phrases in Türkiye and the US.
+
+**Resulting store fields:** STORE.md (name, subtitle, keywords, Google Play short description, screenshot captions).
