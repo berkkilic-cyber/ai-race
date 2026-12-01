@@ -8,7 +8,10 @@
       "policy": "appVersion"
     },
     "updates": {
-      "url": "https://u.expo.dev/f57a074c-822d-48e6-8a8f-003dacfe13f8"
+      "url": "https://u.expo.dev/f57a074c-822d-48e6-8a8f-003dacfe13f8",
+      "requestHeaders": {
+        "expo-channel-name": "production"
+      }
     },
     "orientation": "landscape",
     "icon": "./assets/images/icon.png",
