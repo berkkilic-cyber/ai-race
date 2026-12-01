@@ -1,1 +1,17 @@
-{}
+{
+  "ui.demo.badge": "Gratis-Demo",
+  "ui.demo.cta": "Auf die Warteliste",
+  "ui.demo.ctaSub": "Eine Mail, wenn das ganze Spiel da ist",
+  "ui.demo.locked.short": "Vollversion",
+  "ui.demo.locked.difficulty": "In der Vollversion. Die Demo hat die ersten zwei Stufen.",
+  "ui.demo.locked.runLength": "In der Vollversion. Die Demo hat den Sprint.",
+  "ui.demo.gate.title": "In der Vollversion",
+  "ui.demo.gate.body.difficulty": "Die zwei härteren Stufen warten in der Vollversion, samt Rivalen, die dieselben Paper lesen wie du. Die Demo hat die ersten zwei.",
+  "ui.demo.gate.body.runLength": "Die lange Partie gibt es in der Vollversion: mehr Ereigniskarten, mehr Raum für einen Plan, mehr Zeit, ihn zu bereuen. Die Demo hat den Sprint, dieselbe Geschichte im Schnelldurchlauf.",
+  "ui.demo.gate.body.garageStage": "Der nächste Standort ist in der Vollversion: {stage}. In der Demo bleibt dein Lab, wo es ist. Der Vermieter freut sich.",
+  "ui.demo.gate.foot": "Eine Mail, wenn das Spiel erscheint. Kein Newsletter über Synergien.",
+  "ui.demo.gate.close": "Demo weiterspielen",
+  "ui.demo.stage.locked": "In der Vollversion · tippen für die Warteliste",
+  "ui.demo.rotate.title": "Dreh dein Handy quer",
+  "ui.demo.rotate.body": "Die Weltkarte ist breit. Das Spiel auch."
+}
