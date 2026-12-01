@@ -33,6 +33,13 @@ export function emptyPlacementStats(): Record<PlacementId, PlacementStats> {
   return out;
 }
 
+/**
+ * "Remove ads" is not a real purchase yet. Its switch only simulates one, so it exists in
+ * development builds only: a build that reaches players never shows it and never honours a
+ * saved "removed" state (a tester could otherwise carry free rewards into the store version).
+ */
+export const CAN_SIMULATE_REMOVE_ADS = typeof __DEV__ !== 'undefined' && __DEV__;
+
 let saveTimer: ReturnType<typeof setTimeout> | null = null;
 
 function persist(s: Pick<AdStore, 'adsRemoved' | 'stats'>): void {
@@ -55,7 +62,7 @@ export const useAdStore = create<AdStore>()((set, get) => ({
     let adsRemoved = false;
     try {
       const raw = text ? (JSON.parse(text) as { adsRemoved?: unknown; stats?: Record<string, Partial<PlacementStats>> }) : null;
-      adsRemoved = raw?.adsRemoved === true;
+      adsRemoved = CAN_SIMULATE_REMOVE_ADS && raw?.adsRemoved === true;
       for (const p of PLACEMENTS) {
         const r = raw?.stats?.[p];
         if (r) for (const k of Object.keys(stats[p]) as (keyof PlacementStats)[]) stats[p][k] = Number.isFinite(r[k]) ? Number(r[k]) : 0;
@@ -66,6 +73,7 @@ export const useAdStore = create<AdStore>()((set, get) => ({
     set({ adsRemoved, stats, loaded: true });
   },
   setAdsRemoved(on) {
+    if (!CAN_SIMULATE_REMOVE_ADS) return;
     set({ adsRemoved: on });
     persist(get());
   },
